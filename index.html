@@ -2,9 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manuais Técnicos Digitais com QR Code — KWC Industrial TECH</title>
 <meta name="description" content="Apresentação comercial: manuais técnicos digitais com QR Code para equipamentos industriais. KWC Industrial TECH.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manuais Técnicos Digitais com QR Code — KWC Industrial TECH">
+<meta property="og:description" content="O manual do seu equipamento, a um QR Code de distância. Instalação, operação, manutenção e segurança direto no celular.">
+<meta property="og:image" content="assets/50-geral.jpg">
+<meta property="og:locale" content="pt_BR">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -13,27 +20,41 @@
   --bg0:#0A0A0A; --bg1:#0D0D0D; --surf:#141414; --surf2:#1A1A1A; --bord:#2C2C2C; --bord2:#3A3A3A;
   --txt:#E8EAED; --txt2:#A7AEB9; --mut:#6B7280; --green:#39FF6A; --greenD:#16A34A; --ink:#04150A;
   --cyan:#22D3EE; --blue:#4D9FFF; --purple:#A78BFA; --pink:#F472B6; --amber:#FFB020; --orange:#FF8A3D; --red:#FF4D5E;
+  --px:1px;
+  --fh:'Chakra Petch',sans-serif; --fb:'Inter',system-ui,-apple-system,sans-serif; --fm:'JetBrains Mono',monospace;
+  --sab:env(safe-area-inset-bottom, 0px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:#050505;font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--txt);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#050505;color:var(--txt);font-family:var(--fb);line-height:1.4;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-img{user-select:none;-webkit-user-drag:none}
-.viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-.deck{width:1600px;height:900px;position:relative;flex:none;transform-origin:center center}
-.slide{position:absolute;inset:0;background:var(--bg1);padding:46px 84px 66px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(20px);transition:opacity .35s ease,transform .35s ease;overflow:hidden}
-.slide.dark{background:var(--bg0)}
-.slide.active{opacity:1;visibility:visible;transform:none}
-.eyebrow{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;letter-spacing:2.6px;color:var(--green);text-transform:uppercase}
-h1.title{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:49px;line-height:1.12;color:var(--txt);margin-top:10px;letter-spacing:-.3px}
-.content{flex:1;display:flex;flex-direction:column;margin-top:26px;min-height:0}
-.footer{position:absolute;left:84px;right:84px;bottom:26px;display:flex;justify-content:space-between;font-size:15px;color:var(--mut)}
-.footer .num{font-family:'JetBrains Mono',monospace}
-.fh{font-family:'Chakra Petch',sans-serif}
-.mono{font-family:'JetBrains Mono',monospace}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{max-width:100%;user-select:none;-webkit-user-drag:none}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.fh{font-family:var(--fh)}
+.mono{font-family:var(--fm)}
 .muted{color:var(--txt2)}
-.tc-green{color:var(--green)} .tc-cyan{color:var(--cyan)} .tc-amber{color:var(--amber)}
+.tc-green{color:var(--green)}.tc-cyan{color:var(--cyan)}.tc-amber{color:var(--amber)}
+.c-blue{color:#4D9FFF}.c-purple{color:#A78BFA}
+
+/* ============ SECTIONS (mobile-first) ============ */
+.slide{position:relative;isolation:isolate;overflow:hidden;padding:62px 20px calc(108px + var(--sab));background-color:var(--bg1);
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:44px 44px}
+.slide.dark{background-color:var(--bg0)}
+.slide::before,.slide::after{content:'';position:absolute;border-radius:50%;pointer-events:none;z-index:-1;will-change:transform}
+.slide::before{width:420px;height:420px;top:-170px;right:-190px;background:radial-gradient(circle,rgba(57,255,106,.2) 0%,rgba(57,255,106,.06) 40%,transparent 70%);animation:orbA 15s ease-in-out infinite alternate}
+.slide::after{width:380px;height:380px;bottom:-200px;left:-190px;background:radial-gradient(circle,rgba(34,211,238,.16) 0%,rgba(77,159,255,.05) 40%,transparent 70%);animation:orbB 18s ease-in-out infinite alternate}
+@keyframes orbA{to{transform:translate3d(-80px,70px,0) scale(1.14)}}
+@keyframes orbB{to{transform:translate3d(70px,-60px,0) scale(1.1)}}
+.wrap{position:relative;width:100%;max-width:680px;margin:0 auto}
+.eyebrow{font-family:var(--fm);font-weight:700;font-size:12px;letter-spacing:1.9px;color:var(--green);text-transform:uppercase;line-height:1.5}
+.title{font-family:var(--fh);font-weight:700;font-size:clamp(27px,7.5vw,40px);line-height:1.12;color:var(--txt);margin-top:9px;letter-spacing:-.2px;text-wrap:balance}
+.content{display:flex;flex-direction:column;margin-top:24px;min-width:0}
+.footer{display:none}
+
 .kcard{position:relative;background:var(--surf);border:1px solid var(--bord);border-radius:14px}
-.kcard::before{content:'';position:absolute;left:14px;right:14px;top:0;height:6px;background:linear-gradient(90deg,var(--a1,#39FF6A) 45%,var(--a2,#16A34A) 45%)}
+.kcard::before{content:'';position:absolute;left:14px;right:14px;top:0;height:5px;background:linear-gradient(90deg,var(--a1,#39FF6A) 45%,var(--a2,#16A34A) 45%)}
 .k-green{--a1:#39FF6A;--a2:#16A34A}
 .k-cyan{--a1:#22D3EE;--a2:#4D9FFF}
 .k-blue{--a1:#4D9FFF;--a2:#A78BFA}
@@ -44,214 +65,685 @@ h1.title{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:49px;li
 .k-steel{--a1:#3A3A3A;--a2:#2C2C2C}
 .bg-green{background:#39FF6A}.bg-cyan{background:#22D3EE}.bg-blue{background:#4D9FFF}
 .bg-purple{background:#A78BFA}.bg-pink{background:#F472B6}.bg-amber{background:#FFB020}
-.ic{width:60px;height:60px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex:none}
+.ic{width:46px;height:46px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex:none}
 .ic img{width:54%;height:54%;object-fit:contain;display:block}
-.feat-title{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:25px;color:var(--txt);line-height:1.15}
-.feat-desc{color:var(--txt2);font-size:18.5px;line-height:1.42;margin-top:7px}
-.frow{display:flex;gap:20px;align-items:flex-start}
-.btn{display:inline-flex;align-items:center;justify-content:center;font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;text-decoration:none;border-radius:6px;height:82px}
-.btn-primary{background:var(--green);color:var(--ink);font-size:21px;padding:0 36px;box-shadow:0 16px 34px rgba(57,255,106,.14)}
-.btn-primary:hover{filter:brightness(1.06)}
-.btn-ghost{background:var(--surf2);border:1px solid var(--bord2);color:var(--txt);font-size:17px;letter-spacing:1.2px;padding:0 30px}
+.feat-title{font-family:var(--fh);font-weight:700;font-size:19px;line-height:1.16;color:var(--txt)}
+.feat-desc{color:var(--txt2);font-size:15px;line-height:1.5;margin-top:6px}
+.frow{display:flex;gap:14px;align-items:flex-start}
+.frow>div:last-child{min-width:0}
+.media{padding:10px}
+.media img{width:100%;border-radius:6px;display:block}
+.cap{font-size:12.5px;color:var(--txt2);line-height:1.42}
+.lead{font-size:16px;line-height:1.5;color:var(--txt2)}
+.split{display:flex;flex-direction:column;gap:20px;min-width:0}
+
+.tilt{transform:perspective(900px) rotateX(var(--trx,0deg)) rotateY(var(--try,0deg));transition:box-shadow .3s ease,border-color .3s ease}
+.js .reveal{opacity:0;translate:0 26px;transition:opacity .7s ease var(--d,0s),translate .75s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.js .reveal.in{opacity:1;translate:0 0}
+.js .reveal.tilt{transition:opacity .7s ease var(--d,0s),translate .75s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .3s ease}
+
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border-radius:6px;min-height:56px;padding:0 24px;font-size:15.5px}
+.btn-primary{background:var(--green);color:var(--ink);box-shadow:0 14px 30px rgba(57,255,106,.16)}
+.btn-primary::after{content:'';position:absolute;top:0;left:-70%;width:38%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:sheen 3.6s ease-in-out infinite}
+@keyframes sheen{0%,58%{left:-70%}100%{left:140%}}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-ghost{background:var(--surf2);border:1px solid var(--bord2);color:var(--txt);font-size:13.5px;letter-spacing:1px}
 .btn-ghost:hover{border-color:#5a5a5a}
-.lnk{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 
-/* ---------- Cover ---------- */
-.cover{padding:44px 84px 46px}
+/* 01 cover */
+#s1{padding:22px 20px 48px}
 .cover-head{display:flex;justify-content:space-between;align-items:center}
-.toplabel{font-size:14px;font-weight:700;letter-spacing:2.4px;color:var(--mut);text-transform:uppercase}
-.cover-grid{display:flex;gap:36px;flex:1;margin-top:16px;min-height:0}
-.cover-left{width:772px;flex:none;display:flex;flex-direction:column}
-.kicker{font-size:17px;font-weight:700;letter-spacing:2.8px;color:var(--green);text-transform:uppercase;margin-top:22px}
-.cover-title{font-size:58px;font-weight:700;line-height:1.08;letter-spacing:-.4px;margin-top:16px}
-.cover-sub{font-size:23px;line-height:1.45;color:var(--txt2);margin-top:24px;max-width:760px}
-.pills{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:10px;background:var(--surf);border:1px solid var(--bord2);border-radius:7px;padding:11px 18px;font-size:16px;font-weight:600;color:var(--txt);white-space:nowrap}
-.pill i{width:11px;height:11px;border-radius:50%;background:var(--green);flex:none}
-.cover-brand{margin-top:auto;padding-bottom:2px}
-.cover-right{flex:1;min-width:0;display:flex;flex-direction:column}
-.cover-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
-.thumb{padding:10px;height:136px}
+.cover-head .logo{height:52px;width:auto;display:block}
+.toplabel{display:none}
+.kicker{font-family:var(--fm);font-weight:700;font-size:11px;letter-spacing:1.8px;color:var(--green);text-transform:uppercase;margin-top:24px;line-height:1.5}
+.cover-title{font-family:var(--fh);font-weight:700;font-size:clamp(34px,9.2vw,50px);line-height:1.07;letter-spacing:-.4px;margin-top:12px}
+.cover-sub{font-size:16px;line-height:1.52;color:var(--txt2);margin-top:18px}
+.pills{display:flex;gap:9px;margin-top:22px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--surf);border:1px solid var(--bord2);border-radius:7px;padding:9px 12px;font-size:13px;font-weight:600;color:var(--txt);white-space:nowrap;transition:border-color .25s,background .25s,transform .25s}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.pill:hover{border-color:var(--green);background:var(--surf2);transform:translateY(-1px)}
+.pill:hover i{animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(57,255,106,.55)}100%{box-shadow:0 0 0 8px rgba(57,255,106,0)}}
+.cover-brand{margin-top:24px;padding-bottom:2px}
+.cb-name{font-family:var(--fh);font-size:18px;font-weight:700}
+.cover-brand p{font-size:14px;color:var(--txt2);margin-top:5px;line-height:1.45}
+.cover-brand a{font-family:var(--fm);font-size:14px;font-weight:700;color:var(--green);text-decoration:none;display:inline-block;margin-top:9px}
+.cover-grid{display:flex;flex-direction:column;gap:22px;margin-top:24px}
+.cover-left,.cover-right{min-width:0}
+.cover-right{display:flex;flex-direction:column}
+.cover-media{padding:10px 10px 8px}
+.cover-media img{width:100%;height:200px;object-fit:cover;border-radius:6px;display:block}
+.cover-media .cap{font-family:var(--fm);font-size:11px;letter-spacing:1.3px;color:var(--txt2);font-weight:700;padding:10px 4px 2px}
+.cover-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.thumb{padding:8px;height:86px}
 .thumb img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
+.cover-note{font-size:12.5px;color:var(--txt2);margin-top:10px}
 
-/* ---------- Problem ---------- */
-.pain-grid{width:846px;flex:none;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-content:start}
-.pain{padding:26px;height:252px}
-.pain .feat-title{margin-top:18px}
-.quote{background:#0E1A12;border:1px solid #1F4A2C;border-radius:14px;padding:20px 24px;display:flex;gap:12px;align-items:flex-start}
-.quote .q{font-family:'Chakra Petch',sans-serif;font-size:54px;line-height:.78;color:var(--green);font-weight:700}
-.quote p{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:23px;line-height:1.3;color:var(--txt)}
+/* 02 problem */
+.pain-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.pain{padding:20px}
+.pain .feat-title{margin-top:14px}
+.side{display:flex;flex-direction:column;min-width:0}
+#s2 .media img{height:210px;object-fit:cover}
+#s2 .cap{margin:9px 2px 14px}
+.quote{background:#0E1A12;border:1px solid #1F4A2C;border-radius:14px;padding:16px 18px;display:flex;gap:10px;align-items:flex-start}
+.quote .q{font-family:var(--fh);font-size:42px;line-height:.8;color:var(--green);font-weight:700}
+.quote p{font-family:var(--fh);font-weight:600;font-size:17px;line-height:1.35;color:var(--txt)}
 
-/* ---------- Solution ---------- */
-.step{display:flex;gap:22px;margin-bottom:42px}
-.numbox{width:66px;height:66px;border-radius:7px;background:var(--green);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:34px;flex:none}
-.step h3{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:29px;color:var(--txt)}
-.step p{font-size:20px;line-height:1.45;color:var(--txt2);margin-top:5px;max-width:640px}
+/* 03 solution */
+.step{display:flex;gap:14px;margin-bottom:20px}
+.numbox{width:46px;height:46px;border-radius:7px;background:var(--green);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:700;font-size:24px;flex:none}
+.step h3{font-family:var(--fh);font-weight:700;font-size:20px;line-height:1.2}
+.step p{font-size:15px;line-height:1.5;color:var(--txt2);margin-top:4px}
+.sol-note{display:flex;align-items:center;gap:10px;margin-top:8px;padding-bottom:2px}
+.sol-note img{width:22px;height:22px;flex:none}
+.sol-note span{font-size:14px;color:var(--txt2);line-height:1.45}
+.qr-card{padding:12px;display:flex;flex-direction:column;align-items:center}
+.qr-card img{width:min(100%,270px);height:auto;box-shadow:0 14px 32px rgba(0,0,0,.5);border-radius:4px;display:block}
+.qr-card .cap{font-size:12.5px;color:var(--txt2);margin-top:10px;text-align:center}
 
-/* ---------- Content grid ---------- */
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.feat-card{padding:26px;height:226px}
-.feat-card .feat-title{margin-top:16px}
-.feat-card .feat-desc{font-size:18px}
+/* 04 content */
+.grid3{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.feat-card{padding:20px}
+.feat-card .feat-title{margin-top:14px}
+.feat-card .feat-desc{font-size:14.5px}
+.also{font-size:14.5px;line-height:1.55;color:var(--txt2);margin-top:18px}
+.also b{color:var(--green)}
 
-/* ---------- Diagnostic mock ---------- */
-.mock{padding:28px 30px;flex:none;height:566px;display:flex;flex-direction:column}
-.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;letter-spacing:1.2px;padding:6px 14px;border-radius:6px}
-.tabs{display:flex;gap:14px;margin-top:22px}
-.tab{font-size:15px;font-weight:700;padding:9px 20px;border-radius:6px;background:var(--surf2);border:1px solid var(--bord2);color:var(--txt2)}
+/* 05 diagnostic */
+.mock{padding:20px 18px;display:flex;flex-direction:column;min-width:0}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:1px;padding:5px 10px;border-radius:6px}
+.tag.t-green{background:#0E2A18;border:1px solid #16A34A;color:#39FF6A}
+.tag.t-red{background:#2A1518;border:1px solid #5C2630;color:#FF4D5E}
+.mh{font-family:var(--fh);font-size:28px;font-weight:700;margin-top:12px;line-height:1.1}
+.msub{font-size:14.5px;color:var(--txt2);margin-top:4px;line-height:1.45}
+.tabs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.tab{font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:6px;background:var(--surf2);border:1px solid var(--bord2);color:var(--txt2);transition:background .2s,border-color .2s,color .2s}
+.tab:hover{border-color:#555;color:var(--txt)}
 .tab.on{background:var(--green);border-color:var(--green);color:var(--ink)}
+.panels{display:grid;margin-top:14px;margin-bottom:16px}
+.panel{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease,visibility .3s}
+.panel.on{opacity:1;visibility:visible;transform:none}
+.plabel{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--green)}
+.panel:nth-child(2) .plabel{color:var(--cyan)}
+.panel:nth-child(3) .plabel{color:var(--amber)}
+.plist{display:flex;flex-direction:column;gap:8px;margin-top:9px}
+.pitem{display:flex;align-items:flex-start;gap:10px}
+.pn{width:22px;height:22px;border-radius:50%;border:1px solid #3A3A3A;background:#1A1A1A;color:var(--green);font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px;font-family:var(--fm)}
+.panel:nth-child(2) .pn{color:var(--cyan)}
+.panel:nth-child(3) .pn{color:var(--amber)}
+.pt{font-size:14.5px;line-height:1.42}
+.pieces{border:1px solid var(--bord2);background:var(--bg0);border-radius:10px;padding:12px 14px;margin-top:16px}
+.pieces .pl{font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:var(--cyan)}
+.pieces .pv{font-size:14.5px;font-weight:700;margin-top:5px;line-height:1.4}
+.pieces .pn2{font-size:12.5px;color:var(--txt2);margin-top:4px;line-height:1.4}
+.diag-list{display:flex;flex-direction:column;gap:18px;min-width:0}
 
-/* ---------- Phone ---------- */
-.phone{width:384px;height:548px;background:#1A1A1A;border:1px solid #3A3A3A;border-radius:30px;padding:17px;box-shadow:0 26px 54px rgba(0,0,0,.55)}
-.screen{width:100%;height:100%;background:#fff;border-radius:18px;padding:18px 24px;color:#0A0A0A;display:flex;flex-direction:column}
-.screen .bubble{background:#DCF8C6;border-radius:10px;padding:16px 16px;font-size:16.5px;line-height:1.4;height:158px;margin-top:10px}
-.screen .wa-btn{background:#25D366;color:#fff;border-radius:10px;height:56px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;margin-top:14px}
-.screen .itembox{background:#F6F7F9;border:1px solid #E3E8EE;border-radius:10px;padding:11px 16px;margin-top:16px}
+/* 06 parts */
+#s6 .split{gap:24px}
+.parts-list{display:flex;flex-direction:column;gap:18px;margin-top:22px}
+#s6 .tail{font-size:13.5px;line-height:1.5;color:var(--txt2);margin-top:22px}
+.phone-col{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.phone{width:min(100%,320px);height:470px;background:#1A1A1A;border:1px solid #3A3A3A;border-radius:26px;padding:13px;box-shadow:0 22px 44px rgba(0,0,0,.55)}
+.screen{width:100%;height:100%;background:#fff;border-radius:16px;padding:14px 16px;color:#0A0A0A;display:flex;flex-direction:column;overflow:hidden}
+.wa-head{display:flex;align-items:center;gap:8px}
+.wa-head i{width:14px;height:14px;border-radius:50%;background:#25D366;display:inline-block}
+.wa-head b{font-size:13px;font-weight:700}
+.wa-kick{font-family:var(--fm);font-size:9.5px;font-weight:700;letter-spacing:1.1px;color:#16A34A;text-align:center;margin-top:14px}
+.bubble{background:#DCF8C6;border-radius:10px;padding:12px;font-size:13.5px;line-height:1.4;margin-top:8px}
+.wa-btn{background:#25D366;color:#fff;border-radius:10px;min-height:46px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-top:12px;text-decoration:none;transition:filter .2s,transform .15s}
+.wa-btn:hover{filter:brightness(1.05)}
+.wa-btn:active{transform:scale(.98)}
+.itembox{background:#F6F7F9;border:1px solid #E3E8EE;border-radius:10px;padding:10px 12px;margin-top:12px}
+.itembox .ik{font-family:var(--fm);font-size:9.5px;font-weight:700;letter-spacing:1.1px;color:#16A34A}
+.itembox .in{font-size:13px;font-weight:700;margin-top:3px}
+.itembox .is{font-size:12px;color:#4B5563;margin-top:2px}
+.phone-cap{font-size:12.5px;color:var(--txt2);margin-top:10px;text-align:center}
 
-/* ---------- Flow chips ---------- */
-.flowbox{width:236px;height:74px;border:1px solid var(--bord2);border-radius:8px;background:var(--surf);display:flex;align-items:center;gap:8px;padding:0 14px;flex:none}
-.flowbox b{font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--green)}
-.flowbox span{font-size:17px;font-weight:600;color:var(--txt)}
+/* 07 opportunity */
+.opp-q{font-family:var(--fh);font-weight:700;font-size:clamp(24px,6.4vw,34px);line-height:1.17}
+.opp-p{font-size:15.5px;line-height:1.55;color:var(--txt2);margin-top:18px}
+.flow{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:22px}
+.flowbox{width:100%;min-height:52px;border:1px solid var(--bord2);border-radius:8px;background:var(--surf);display:flex;align-items:center;gap:8px;padding:0 14px}
+.flowbox b{font-family:var(--fm);font-size:18px;color:var(--green)}
+.flowbox span{font-size:15px;font-weight:600;color:var(--txt)}
 .flowbox.last{border-color:var(--green);border-width:1.5px}
 .flowbox.last span{color:var(--green)}
-.flow-arrow{width:30px;height:30px;flex:none;opacity:.95}
+.flow-arrow{width:22px;height:22px;transform:rotate(90deg);margin-left:20px;opacity:.95}
+.opp-tail{font-size:14px;line-height:1.5;color:var(--txt2);margin-top:18px}
+.opp-card{padding:22px 20px;display:flex;flex-direction:column}
+.oc-k{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--green)}
+.opp-card h3{font-family:var(--fh);font-size:23px;font-weight:700;line-height:1.14;margin-top:8px}
+.oc-p{font-size:14px;line-height:1.5;color:var(--txt2);margin-top:10px}
+.opp-list{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.opp-item{display:flex;gap:11px;align-items:flex-start}
+.opp-item .ic{width:38px;height:38px}
+.opp-item>div:last-child{min-width:0}
+.ot{font-family:var(--fh);font-size:16.5px;font-weight:700;line-height:1.2}
+.od{font-size:13.5px;color:var(--txt2);margin-top:2px;line-height:1.4}
+.oc-foot{font-family:var(--fm);font-size:11.5px;font-weight:700;color:var(--green);margin-top:18px;line-height:1.5}
 
-/* ---------- Cases ---------- */
-.case{display:flex;flex-direction:column;height:620px}
-.case-img{width:calc(100% - 28px);height:236px;object-fit:cover;border-radius:6px;margin:14px 14px 0;display:block}
-.case-body{padding:18px 26px 26px;display:flex;flex-direction:column;flex:1}
-.case-body h3{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:27px;line-height:1.12;margin-top:8px;color:var(--txt)}
-.case-body p{font-size:18px;line-height:1.42;color:var(--txt2);margin-top:10px}
-.case-meta{font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:700;color:var(--txt2);margin-top:auto;padding-top:14px}
-.case-link{color:var(--green);font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:3px;margin-top:12px;display:inline-block}
+/* 08 personalization */
+#s8 .split{flex-direction:column-reverse}
+.pers-list{display:flex;flex-direction:column;gap:18px;min-width:0}
 
-/* ---------- Compare ---------- */
-.cmp{height:552px;padding:26px 30px;display:flex;flex-direction:column}
-.crow{display:grid;grid-template-columns:26px 1fr;column-gap:14px;margin-top:15px}
-.crow img{width:22px;height:22px;margin-top:2px}
-.clabel{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;letter-spacing:1.4px}
-.ctext{font-size:18.5px;line-height:1.34;margin-top:2px}
+/* 09 3d */
+.viewer-wrap{display:flex;flex-direction:column;min-width:0}
+.viewer-card{padding:10px}
+.stage{position:relative;overflow:hidden;border-radius:6px;background:#0b0b0b}
+.stage img{width:100%;height:260px;object-fit:cover;display:block;transform:perspective(1000px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) scale(var(--sc,1));transition:transform .7s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.vexp{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:6px;font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--txt);background:rgba(10,10,10,.74);border:1px solid rgba(255,255,255,.16);padding:6px 9px;border-radius:6px;backdrop-filter:blur(6px);pointer-events:none}
+.vexp i{width:6px;height:6px;border-radius:50%;background:var(--green);flex:none}
+.vctrl{position:absolute;bottom:10px;left:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.vbtn{min-height:34px;padding:0 10px;border-radius:7px;background:rgba(10,10,10,.8);border:1px solid rgba(255,255,255,.2);color:var(--txt);font-size:11.5px;font-weight:700;letter-spacing:.3px;backdrop-filter:blur(6px);transition:background .2s,border-color .2s,color .2s}
+.vbtn:hover{border-color:var(--cyan)}
+.vbtn.on{background:var(--cyan);border-color:var(--cyan);color:#04150A}
+.vcap{font-size:12.5px;color:var(--txt2);margin-top:10px;line-height:1.42}
+.vlead{font-size:15.5px;line-height:1.55;color:var(--txt2)}
+.vlist{display:flex;flex-direction:column;gap:18px;margin-top:20px}
 
-/* ---------- Process ---------- */
-.proc{padding:26px 24px;height:440px;display:flex;flex-direction:column}
-.pnum{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:38px}
-.proc h3{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:25px;line-height:1.12;margin-top:8px;min-height:62px;color:var(--txt)}
-.proc p{font-size:18px;line-height:1.42;color:var(--txt2);margin-top:6px}
-.chip{margin-top:auto;height:46px;border-radius:6px;background:var(--surf2);border:1px solid var(--bord2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+/* 10 cases */
+.grid-cases{display:grid;grid-template-columns:1fr;gap:16px}
+.case{display:flex;flex-direction:column}
+.case:hover{border-color:#4a4a4a;box-shadow:0 22px 44px rgba(0,0,0,.45)}
+.case-img{width:calc(100% - 20px);height:190px;object-fit:cover;border-radius:6px;margin:10px 10px 0;display:block}
+.case-body{padding:14px 18px 18px;display:flex;flex-direction:column;flex:1}
+.case-co{font-family:var(--fm);font-size:11.5px;font-weight:700;letter-spacing:1.4px}
+.case-body h3{font-family:var(--fh);font-weight:700;font-size:20px;line-height:1.14;margin-top:7px;color:var(--txt)}
+.case-body p{font-size:14.5px;line-height:1.48;color:var(--txt2);margin-top:9px}
+.case-meta{font-family:var(--fm);font-size:11.5px;font-weight:700;color:var(--txt2);margin-top:auto;padding-top:12px;line-height:1.4}
+.case-link{color:var(--green);font-weight:700;font-size:15.5px;text-decoration:underline;text-underline-offset:3px;margin-top:10px;display:inline-block}
+.case-link::after{content:'';position:absolute;inset:0;border-radius:14px}
 
-/* ---------- Audience ---------- */
-.aud-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.aud{height:310px;padding:26px}
-.aud h3{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:25px;line-height:1.14;margin-top:20px;color:var(--txt)}
-.aud p{font-size:18.5px;line-height:1.42;color:var(--txt2);margin-top:8px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:26px 36px;height:200px;background:#0E1A12;border-color:#1F4A2C}
-.stat b{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:50px;color:var(--green);line-height:1.1;display:block}
-.stat span{font-size:18px;color:var(--txt2);display:block;margin-top:4px}
+/* 11 compare */
+.grid-compare{display:grid;grid-template-columns:1fr;gap:16px}
+.cmp{padding:20px 18px;display:flex;flex-direction:column}
+.cmp-old{background:#101010;border-color:#262626}
+.cmp-new{background:#0F1A12;border-color:#1F4A2C}
+.cmp-eyebrow{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:1.4px;padding-right:54px;line-height:1.4}
+.cmp-old .cmp-eyebrow{color:var(--mut)}
+.cmp-new .cmp-eyebrow{color:var(--green)}
+.cmp h3{font-family:var(--fh);font-size:22px;font-weight:700;margin-top:6px;line-height:1.15}
+.cmp-old h3{color:var(--txt2)}
+.cmp-qr{position:absolute;top:16px;right:16px;width:40px;height:40px}
+.crow{display:grid;grid-template-columns:20px 1fr;column-gap:10px;margin-top:12px}
+.crow img{width:17px;height:17px;margin-top:2px;display:block}
+.clabel{font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:1.1px}
+.cmp-old .clabel{color:var(--mut)}
+.cmp-new .clabel{color:var(--green)}
+.ctext{font-size:14.5px;line-height:1.42;color:var(--txt);margin-top:1px}
+.cmp-old .ctext{color:var(--txt2)}
 
-/* ---------- CTA ---------- */
-.contact{display:flex;align-items:center;gap:18px;margin-bottom:12px}
-.contact .lab{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;letter-spacing:1.6px;color:var(--mut)}
-.contact a{font-size:23px;font-weight:700;color:var(--txt);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;display:inline-block;margin-top:2px}
+/* 12 process */
+.grid-proc{display:grid;grid-template-columns:1fr;gap:14px}
+.proc{padding:20px 18px;display:flex;flex-direction:column}
+.pnum{font-family:var(--fm);font-weight:700;font-size:28px;line-height:1}
+.proc h3{font-family:var(--fh);font-weight:700;font-size:20px;line-height:1.14;margin-top:6px}
+.proc p{font-size:14.5px;line-height:1.48;color:var(--txt2);margin-top:6px}
+.chip{margin-top:14px;min-height:40px;border-radius:6px;background:var(--surf2);border:1px solid var(--bord2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;padding:6px 10px;text-align:center}
+.strip{margin-top:20px;display:flex;align-items:center;gap:14px;padding:16px 18px}
+.strip .ic{width:44px;height:44px}
+.strip p{font-size:15px;line-height:1.5}
+
+/* 13 audience */
+.grid-aud{display:grid;grid-template-columns:1fr;gap:14px}
+.aud{padding:20px}
+.aud h3{font-family:var(--fh);font-weight:700;font-size:20px;line-height:1.15;margin-top:14px}
+.aud p{font-size:14.5px;line-height:1.48;color:var(--txt2);margin-top:7px}
+.stats{margin-top:18px;padding:18px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;background:#0E1A12;border-color:#1F4A2C}
+.stat b{font-family:var(--fh);font-weight:700;font-size:34px;color:var(--green);line-height:1.1;display:block;white-space:nowrap}
+.stat .lbl{font-size:13.5px;color:var(--txt2);display:block;margin-top:4px;line-height:1.35}
+
+/* 14 cta */
+#s14 .split{gap:24px}
+.cta-lead{font-size:16px;line-height:1.55;color:var(--txt2)}
+.contacts{margin-top:18px;display:flex;flex-direction:column;gap:14px}
+.contact{display:flex;align-items:flex-start;gap:12px}
+.contact .ic{width:42px;height:42px}
+.contact .cbody{min-width:0}
+.labrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.contact .lab{font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:1.3px;color:var(--mut)}
+.contact a{font-size:16.5px;font-weight:700;color:var(--txt);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;display:inline-block;margin-top:2px;overflow-wrap:anywhere}
 .contact a:hover{color:var(--green)}
+.copy-btn{font-family:var(--fm);font-size:9.5px;font-weight:700;letter-spacing:1px;color:var(--txt2);background:var(--surf2);border:1px solid var(--bord2);border-radius:5px;padding:3px 7px;min-height:22px;transition:color .2s,border-color .2s}
+.copy-btn:hover{color:var(--green);border-color:var(--green)}
+.copy-btn.ok{color:var(--green);border-color:var(--green)}
+.cta-btns{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.cta-btns .btn{width:100%}
+.cta-pos{font-size:14px;line-height:1.45;color:var(--txt2);margin-top:18px}
+.cta-logo{height:46px;width:auto;margin-top:16px;display:block}
 
-/* ---------- Chrome ---------- */
-.progress{position:fixed;top:0;left:0;right:0;height:3px;background:#1a1a1a;z-index:60}
-.progress #bar{height:100%;width:0;background:linear-gradient(90deg,#39FF6A,#22D3EE);transition:width .3s}
-.nav{position:fixed;right:16px;bottom:14px;display:flex;align-items:center;gap:6px;background:rgba(20,20,20,.9);border:1px solid var(--bord);border-radius:12px;padding:6px 8px;z-index:50;backdrop-filter:blur(6px)}
-.nav button{width:36px;height:36px;border-radius:8px;border:none;background:transparent;color:var(--txt);font-size:19px;cursor:pointer;display:grid;place-items:center;font-family:inherit}
-.nav button:hover{background:var(--surf2);color:var(--green)}
-.nav .count{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--txt2);min-width:60px;text-align:center}
-.hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mut);background:rgba(10,10,10,.88);border:1px solid var(--bord);padding:8px 14px;border-radius:8px;z-index:40;transition:opacity .6s;pointer-events:none;white-space:nowrap}
-.hint.off{opacity:0}
-@media (max-width:700px){.hint{display:none}.nav{right:8px;bottom:8px;padding:4px 6px}.nav button{width:32px;height:32px}.nav .count{min-width:52px;font-size:12px}}
+/* ============ CHROME (mobile) ============ */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:#1a1a1a;z-index:95;pointer-events:none}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#39FF6A,#22D3EE);transition:width .35s ease}
+.topbar{display:none}
+.dots{display:none}
+.bottomnav{position:fixed;left:50%;bottom:calc(12px + var(--sab));transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:rgba(16,16,16,.92);border:1px solid var(--bord);border-radius:14px;padding:5px 6px;z-index:80;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:calc(100vw - 16px)}
+.bn-btn{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;color:var(--txt);transition:background .2s,color .2s;flex:none}
+.bn-btn:hover{background:var(--surf2);color:var(--green)}
+.bn-btn:active{transform:scale(.94)}
+.bn-btn svg{width:20px;height:20px;display:block}
+.bn-btn:disabled{opacity:.35;pointer-events:none}
+.bn-count{font-family:var(--fm);font-size:12px;color:var(--txt2);min-width:64px;text-align:center;letter-spacing:.4px}
+.bn-count b{color:var(--txt);font-weight:700}
+.bn-sep{width:1px;height:22px;background:var(--bord);margin:0 3px;flex:none}
+.fab{position:fixed;right:14px;bottom:calc(84px + var(--sab));z-index:70;width:50px;height:50px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 12px 28px rgba(57,255,106,.28);transition:transform .25s ease}
+.fab:hover{transform:translateY(-3px) scale(1.04)}
+.fab img{width:46%;height:46%;display:block;position:relative;z-index:1}
+.fab::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(57,255,106,.4);animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{transform:scale(.82);opacity:.9}100%{transform:scale(1.28);opacity:0}}
+.hint{position:fixed;left:50%;bottom:calc(84px + var(--sab));transform:translateX(-50%);font-family:var(--fm);font-size:11px;color:var(--txt2);background:rgba(10,10,10,.9);border:1px solid var(--bord);padding:8px 13px;border-radius:8px;z-index:75;transition:opacity .5s ease,transform .5s ease;pointer-events:none;white-space:nowrap;max-width:calc(100vw - 24px);text-align:center}
+.hint.off{opacity:0;transform:translateX(-50%) translateY(8px)}
+.toast{position:fixed;left:50%;bottom:calc(92px + var(--sab));transform:translateX(-50%) translateY(12px);z-index:110;background:#101611;border:1px solid #1F4A2C;color:var(--txt);padding:11px 16px;border-radius:10px;font-size:13.5px;font-weight:600;box-shadow:0 16px 36px rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .3s ease,transform .3s ease,visibility .3s;display:flex;align-items:center;gap:9px;max-width:calc(100vw - 28px);text-align:center}
+.toast::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+
+.menu{position:fixed;inset:0;z-index:105;background:rgba(6,6,7,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+.menu.open{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
+.menu-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;max-width:860px;width:100%;margin:0 auto}
+.mh-t{font-family:var(--fm);font-size:12px;font-weight:700;letter-spacing:2px;color:var(--green);text-transform:uppercase}
+.menu-close{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--surf);border:1px solid var(--bord);color:var(--txt);transition:border-color .2s,color .2s}
+.menu-close:hover{border-color:var(--green);color:var(--green)}
+.menu-close svg{width:20px;height:20px;display:block}
+.menu-list{flex:1;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:860px;margin:0 auto;padding:6px 20px 24px;display:grid;grid-template-columns:1fr;gap:6px;align-content:start}
+.menu-item{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid transparent;color:var(--txt2);font-family:var(--fh);font-weight:600;font-size:17px;line-height:1.2;transition:background .2s,color .2s,border-color .2s}
+.menu-item b{font-family:var(--fm);font-size:12px;font-weight:700;color:var(--mut);min-width:24px;flex:none}
+.menu-item:hover{background:var(--surf);color:var(--txt)}
+.menu-item.cur{background:var(--surf);border-color:var(--bord);color:var(--green)}
+.menu-item.cur b{color:var(--green)}
+.menu-brand{max-width:860px;width:100%;margin:0 auto;padding:12px 20px calc(16px + var(--sab));display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:var(--mut);font-family:var(--fm)}
+
+@media (min-width:640px) and (max-width:999px), (min-width:1000px) and (max-height:599px){
+  .wrap{max-width:700px}
+  .pain-grid,.grid3,.grid-cases,.grid-proc,.grid-aud{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .menu-list{grid-template-columns:1fr 1fr}
+}
+
+/* ============ DESKTOP STAGE (1600x900 escalado) ============ */
+@media (min-width:1000px) and (min-height:600px){
+  :root{--px:min(0.0625vw,0.11111125vh)}
+  html{scroll-snap-type:y proximity}
+  .slide{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:calc(var(--px)*46) calc(var(--px)*84) calc(var(--px)*66);scroll-snap-align:start;background-size:calc(var(--px)*64) calc(var(--px)*64)}
+  .slide::before{width:calc(var(--px)*820);height:calc(var(--px)*820);top:calc(var(--px)*-300);right:calc(var(--px)*-280)}
+  .slide::after{width:calc(var(--px)*760);height:calc(var(--px)*760);bottom:calc(var(--px)*-340);left:calc(var(--px)*-280)}
+  .wrap{width:calc(var(--px)*1432);max-width:none;margin:0 auto;flex:1;display:flex;flex-direction:column;min-height:0}
+  .eyebrow{font-size:calc(var(--px)*16);letter-spacing:calc(var(--px)*2.6)}
+  .title{font-size:calc(var(--px)*49);line-height:1.12;margin-top:calc(var(--px)*10);letter-spacing:-.3px;text-wrap:initial}
+  .content{flex:1;margin-top:calc(var(--px)*26);min-height:0}
+  .footer{display:flex;position:absolute;left:0;right:0;bottom:calc(var(--px)*-40);justify-content:space-between;font-size:calc(var(--px)*15);color:var(--mut);line-height:1.2}
+  .footer .num{font-family:var(--fm)}
+  .kcard{border-radius:calc(var(--px)*14)}
+  .kcard::before{left:calc(var(--px)*14);right:calc(var(--px)*14);height:calc(var(--px)*6)}
+  .ic{width:calc(var(--px)*60);height:calc(var(--px)*60);border-radius:calc(var(--px)*7)}
+  .feat-title{font-size:calc(var(--px)*25);line-height:1.15}
+  .feat-desc{font-size:calc(var(--px)*18.5);line-height:1.42;margin-top:calc(var(--px)*7)}
+  .frow{gap:calc(var(--px)*20)}
+  .split{flex-direction:row;gap:calc(var(--px)*24);flex:1}
+  .media{padding:calc(var(--px)*12)}
+  .cap{font-size:calc(var(--px)*15)}
+  .lead{font-size:calc(var(--px)*21);line-height:1.5}
+  .js .reveal.tilt{transition:opacity .7s ease var(--d,0s),translate .75s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .25s ease}
+
+  /* cover */
+  #s1{padding:calc(var(--px)*44) calc(var(--px)*84) calc(var(--px)*46)}
+  .cover-head .logo{height:calc(var(--px)*88)}
+  .toplabel{display:block;font-family:var(--fm);font-size:calc(var(--px)*14);font-weight:700;letter-spacing:calc(var(--px)*2.4);color:var(--mut);text-transform:uppercase}
+  .cover-grid{flex:1;flex-direction:row;gap:calc(var(--px)*36);margin-top:calc(var(--px)*16);min-height:0}
+  .cover-left{width:calc(var(--px)*772);flex:none;display:flex;flex-direction:column}
+  .kicker{font-size:calc(var(--px)*17);letter-spacing:calc(var(--px)*2.8);margin-top:calc(var(--px)*22);line-height:1.3}
+  .cover-title{font-size:calc(var(--px)*58);line-height:1.08;letter-spacing:-.4px;margin-top:calc(var(--px)*16)}
+  .cover-sub{font-size:calc(var(--px)*23);line-height:1.45;margin-top:calc(var(--px)*24);max-width:calc(var(--px)*760)}
+  .pills{gap:calc(var(--px)*14);margin-top:calc(var(--px)*30)}
+  .pill{gap:calc(var(--px)*10);border-radius:calc(var(--px)*7);padding:calc(var(--px)*11) calc(var(--px)*18);font-size:calc(var(--px)*16)}
+  .pill i{width:calc(var(--px)*11);height:calc(var(--px)*11)}
+  .cover-brand{margin-top:auto;padding-bottom:calc(var(--px)*2)}
+  .cb-name{font-size:calc(var(--px)*21)}
+  .cover-brand p{font-size:calc(var(--px)*16);margin-top:calc(var(--px)*5);line-height:1.4}
+  .cover-brand a{font-size:calc(var(--px)*16);margin-top:calc(var(--px)*10)}
+  .cover-right{flex:1;min-width:0;display:flex;flex-direction:column}
+  .cover-media{padding:calc(var(--px)*14) calc(var(--px)*14) calc(var(--px)*10)}
+  .cover-media img{height:calc(var(--px)*338)}
+  .cover-media .cap{font-size:calc(var(--px)*13);letter-spacing:calc(var(--px)*1.4);padding:calc(var(--px)*12) calc(var(--px)*6) calc(var(--px)*4)}
+  .cover-thumbs{gap:calc(var(--px)*16);margin-top:calc(var(--px)*18)}
+  .thumb{padding:calc(var(--px)*10);height:calc(var(--px)*136)}
+  .cover-note{font-size:calc(var(--px)*15);margin-top:calc(var(--px)*12)}
+
+  /* problem */
+  .pain-grid{width:calc(var(--px)*846);flex:none;grid-template-columns:1fr 1fr;gap:calc(var(--px)*24);align-content:start}
+  .pain{padding:calc(var(--px)*26);height:calc(var(--px)*252)}
+  .pain .feat-title{margin-top:calc(var(--px)*18)}
+  .side{flex:1}
+  #s2 .media img{height:calc(var(--px)*342)}
+  #s2 .cap{margin:calc(var(--px)*10) calc(var(--px)*2) calc(var(--px)*16)}
+  .quote{padding:calc(var(--px)*20) calc(var(--px)*24);gap:calc(var(--px)*12)}
+  .quote .q{font-size:calc(var(--px)*54)}
+  .quote p{font-size:calc(var(--px)*23);line-height:1.3}
+
+  /* solution */
+  #s3 .split{gap:calc(var(--px)*40)}
+  .sol-left{flex:1;display:flex;flex-direction:column;min-width:0}
+  .step{gap:calc(var(--px)*22);margin-bottom:calc(var(--px)*42)}
+  .numbox{width:calc(var(--px)*66);height:calc(var(--px)*66);border-radius:calc(var(--px)*7);font-size:calc(var(--px)*34)}
+  .step h3{font-size:calc(var(--px)*29)}
+  .step p{font-size:calc(var(--px)*20);line-height:1.45;margin-top:calc(var(--px)*5);max-width:calc(var(--px)*640)}
+  .sol-note{gap:calc(var(--px)*12);margin-top:auto;padding-bottom:calc(var(--px)*6)}
+  .sol-note img{width:calc(var(--px)*28);height:calc(var(--px)*28)}
+  .sol-note span{font-size:calc(var(--px)*19)}
+  .qr-card{align-self:flex-start;padding:calc(var(--px)*16) calc(var(--px)*14) calc(var(--px)*12)}
+  .qr-card img{width:auto;max-width:100%}
+  .qr-card .cap{font-size:calc(var(--px)*15);margin-top:calc(var(--px)*12)}
+  #s3 .qr-card{width:calc(var(--px)*548);flex:none}
+  #s3 .qr-card img{height:calc(var(--px)*530)}
+
+  /* content */
+  .grid3{grid-template-columns:repeat(3,1fr);gap:calc(var(--px)*24);margin-top:calc(var(--px)*22)}
+  .feat-card{padding:calc(var(--px)*26);height:calc(var(--px)*226)}
+  .feat-card .feat-title{margin-top:calc(var(--px)*16)}
+  .feat-card .feat-desc{font-size:calc(var(--px)*18)}
+  .also{font-size:calc(var(--px)*18.5);margin-top:calc(var(--px)*24)}
+
+  /* diagnostic */
+  #s5 .split{gap:calc(var(--px)*28)}
+  .mock{width:calc(var(--px)*760);flex:none;min-height:calc(var(--px)*566);padding:calc(var(--px)*28) calc(var(--px)*30)}
+  .tagrow{gap:calc(var(--px)*12)}
+  .tag{font-size:calc(var(--px)*13);padding:calc(var(--px)*6) calc(var(--px)*14);letter-spacing:calc(var(--px)*1.2);border-radius:calc(var(--px)*6)}
+  .mh{font-size:calc(var(--px)*42);margin-top:calc(var(--px)*14)}
+  .msub{font-size:calc(var(--px)*20);margin-top:calc(var(--px)*4)}
+  .tabs{gap:calc(var(--px)*14);margin-top:calc(var(--px)*22)}
+  .tab{font-size:calc(var(--px)*15);padding:calc(var(--px)*9) calc(var(--px)*20);border-radius:calc(var(--px)*6)}
+  .panels{margin-top:calc(var(--px)*18);margin-bottom:calc(var(--px)*16)}
+  .plabel{font-size:calc(var(--px)*13.5);letter-spacing:calc(var(--px)*1.8)}
+  .plist{gap:calc(var(--px)*9);margin-top:calc(var(--px)*12)}
+  .pitem{gap:calc(var(--px)*12)}
+  .pn{width:calc(var(--px)*24);height:calc(var(--px)*24);font-size:calc(var(--px)*11);margin-top:0}
+  .pt{font-size:calc(var(--px)*18)}
+  .pieces{padding:calc(var(--px)*16) calc(var(--px)*20);margin-top:auto;border-radius:calc(var(--px)*10)}
+  .pieces .pl{font-size:calc(var(--px)*12.5);letter-spacing:calc(var(--px)*1.5)}
+  .pieces .pv{font-size:calc(var(--px)*18);margin-top:calc(var(--px)*6)}
+  .pieces .pn2{font-size:calc(var(--px)*15.5);margin-top:calc(var(--px)*5)}
+  .diag-list{flex:1;gap:calc(var(--px)*30);padding-top:calc(var(--px)*6)}
+
+  /* parts */
+  #s6 .split{gap:calc(var(--px)*30)}
+  .parts-left{flex:1;display:flex;flex-direction:column;min-width:0}
+  #s6 .lead{font-size:calc(var(--px)*22);line-height:1.45;max-width:calc(var(--px)*800)}
+  .parts-list{gap:calc(var(--px)*28);margin-top:calc(var(--px)*34)}
+  #s6 .tail{font-size:calc(var(--px)*17.5);line-height:1.45;margin-top:auto;max-width:calc(var(--px)*760);padding-top:calc(var(--px)*20)}
+  .phone-col{width:calc(var(--px)*470);flex:none}
+  .phone{width:calc(var(--px)*384);height:calc(var(--px)*548);padding:calc(var(--px)*17);border-radius:calc(var(--px)*30)}
+  .screen{padding:calc(var(--px)*18) calc(var(--px)*24);border-radius:calc(var(--px)*18)}
+  .wa-head{gap:calc(var(--px)*10)}
+  .wa-head i{width:calc(var(--px)*16);height:calc(var(--px)*16)}
+  .wa-head b{font-size:calc(var(--px)*15)}
+  .wa-kick{font-size:calc(var(--px)*11);letter-spacing:calc(var(--px)*1.3);margin-top:calc(var(--px)*18)}
+  .bubble{border-radius:calc(var(--px)*10);padding:calc(var(--px)*16);font-size:calc(var(--px)*16.5);line-height:1.4;height:calc(var(--px)*158);margin-top:calc(var(--px)*10)}
+  .wa-btn{border-radius:calc(var(--px)*10);min-height:0;height:calc(var(--px)*56);font-size:calc(var(--px)*16);margin-top:calc(var(--px)*14)}
+  .itembox{border-radius:calc(var(--px)*10);padding:calc(var(--px)*11) calc(var(--px)*16);margin-top:calc(var(--px)*16)}
+  .itembox .ik{font-size:calc(var(--px)*10.5);letter-spacing:calc(var(--px)*1.2)}
+  .itembox .in{font-size:calc(var(--px)*15.5);margin-top:calc(var(--px)*4)}
+  .itembox .is{font-size:calc(var(--px)*13.5);margin-top:calc(var(--px)*2)}
+  .phone-cap{font-size:calc(var(--px)*15);margin-top:calc(var(--px)*12)}
+
+  /* opportunity */
+  #s7 .split{gap:calc(var(--px)*36)}
+  .opp-left{flex:1;min-width:0;display:flex;flex-direction:column;padding-top:calc(var(--px)*8)}
+  .opp-q{font-size:calc(var(--px)*44);line-height:1.16;max-width:calc(var(--px)*840)}
+  .opp-p{font-size:calc(var(--px)*21);line-height:1.46;margin-top:calc(var(--px)*34);max-width:calc(var(--px)*840)}
+  .flow{flex-direction:row;align-items:center;gap:calc(var(--px)*10);margin-top:calc(var(--px)*40)}
+  .flowbox{width:calc(var(--px)*236);flex:none;min-height:0;height:calc(var(--px)*74);padding:0 calc(var(--px)*14);gap:calc(var(--px)*8);border-radius:calc(var(--px)*8)}
+  .flowbox b{font-size:calc(var(--px)*22)}
+  .flowbox span{font-size:calc(var(--px)*17)}
+  .flow-arrow{width:calc(var(--px)*30);height:calc(var(--px)*30);transform:none;margin-left:0}
+  .opp-tail{font-size:calc(var(--px)*19);line-height:1.42;margin-top:calc(var(--px)*28);max-width:calc(var(--px)*840)}
+  .opp-card{width:calc(var(--px)*552);flex:none;padding:calc(var(--px)*30) calc(var(--px)*32)}
+  .oc-k{font-size:calc(var(--px)*14.5);letter-spacing:calc(var(--px)*1.8)}
+  .opp-card h3{font-size:calc(var(--px)*36);margin-top:calc(var(--px)*10)}
+  .oc-p{font-size:calc(var(--px)*17.5);margin-top:calc(var(--px)*12);line-height:1.42}
+  .opp-list{gap:calc(var(--px)*16);margin-top:calc(var(--px)*24)}
+  .opp-item{gap:calc(var(--px)*14)}
+  .opp-item .ic{width:calc(var(--px)*46);height:calc(var(--px)*46)}
+  .ot{font-size:calc(var(--px)*20)}
+  .od{font-size:calc(var(--px)*16);margin-top:calc(var(--px)*2)}
+  .oc-foot{font-size:calc(var(--px)*14.5);margin-top:auto;padding-top:calc(var(--px)*16)}
+
+  /* personalization */
+  #s8 .split{flex-direction:row;gap:calc(var(--px)*40)}
+  .pers-list{flex:1;gap:calc(var(--px)*26);padding-top:calc(var(--px)*4)}
+  #s8 .qr-card{width:calc(var(--px)*504);flex:none}
+  #s8 .qr-card img{height:calc(var(--px)*520)}
+
+  /* 3d */
+  #s9 .split{gap:calc(var(--px)*32)}
+  .viewer-wrap{width:calc(var(--px)*744);flex:none}
+  .viewer-card{padding:calc(var(--px)*12)}
+  .stage img{height:calc(var(--px)*562)}
+  .vexp{top:calc(var(--px)*22);left:calc(var(--px)*22);font-size:calc(var(--px)*12);padding:calc(var(--px)*7) calc(var(--px)*11);border-radius:calc(var(--px)*6);gap:calc(var(--px)*7)}
+  .vctrl{bottom:calc(var(--px)*22);left:calc(var(--px)*22);right:calc(var(--px)*22);gap:calc(var(--px)*10)}
+  .vbtn{min-height:calc(var(--px)*42);padding:0 calc(var(--px)*16);font-size:calc(var(--px)*14);border-radius:calc(var(--px)*8)}
+  .vcap{font-size:calc(var(--px)*15);margin-top:calc(var(--px)*12)}
+  .vtext{flex:1;min-width:0}
+  .vlead{font-size:calc(var(--px)*21);line-height:1.46}
+  .vlist{gap:calc(var(--px)*24);margin-top:calc(var(--px)*32)}
+
+  /* cases */
+  .grid-cases{grid-template-columns:repeat(3,1fr);gap:calc(var(--px)*24)}
+  .case{height:calc(var(--px)*620)}
+  .case-img{width:calc(100% - var(--px)*28);height:calc(var(--px)*236);margin:calc(var(--px)*14) calc(var(--px)*14) 0}
+  .case-body{padding:calc(var(--px)*18) calc(var(--px)*26) calc(var(--px)*26)}
+  .case-co{font-size:calc(var(--px)*13);letter-spacing:calc(var(--px)*1.6)}
+  .case-body h3{font-size:calc(var(--px)*27);line-height:1.12;margin-top:calc(var(--px)*8)}
+  .case-body p{font-size:calc(var(--px)*18);line-height:1.42;margin-top:calc(var(--px)*10)}
+  .case-meta{font-size:calc(var(--px)*13.5);padding-top:calc(var(--px)*14)}
+  .case-link{font-size:calc(var(--px)*18);margin-top:calc(var(--px)*12);text-underline-offset:calc(var(--px)*3)}
+
+  /* compare */
+  .grid-compare{grid-template-columns:1fr 1fr;gap:calc(var(--px)*24)}
+  .cmp{min-height:calc(var(--px)*552);padding:calc(var(--px)*26) calc(var(--px)*30)}
+  .cmp-eyebrow{font-size:calc(var(--px)*14.5);letter-spacing:calc(var(--px)*1.8);padding-right:0}
+  .cmp h3{font-size:calc(var(--px)*34);margin-top:calc(var(--px)*6)}
+  .cmp-qr{top:calc(var(--px)*22);right:calc(var(--px)*24);width:calc(var(--px)*56);height:calc(var(--px)*56)}
+  .crow{grid-template-columns:calc(var(--px)*26) 1fr;column-gap:calc(var(--px)*14);margin-top:calc(var(--px)*15)}
+  .crow img{width:calc(var(--px)*22);height:calc(var(--px)*22);margin-top:calc(var(--px)*2)}
+  .clabel{font-size:calc(var(--px)*12.5);letter-spacing:calc(var(--px)*1.4)}
+  .ctext{font-size:calc(var(--px)*18.5);line-height:1.34;margin-top:calc(var(--px)*2)}
+
+  /* process */
+  .grid-proc{grid-template-columns:repeat(5,1fr);gap:calc(var(--px)*20)}
+  .proc{height:calc(var(--px)*440);padding:calc(var(--px)*26) calc(var(--px)*24)}
+  .pnum{font-size:calc(var(--px)*38)}
+  .proc h3{font-size:calc(var(--px)*25);line-height:1.12;margin-top:calc(var(--px)*8);min-height:calc(var(--px)*62)}
+  .proc p{font-size:calc(var(--px)*18);line-height:1.42;margin-top:calc(var(--px)*6)}
+  .chip{margin-top:auto;min-height:0;height:calc(var(--px)*46);font-size:calc(var(--px)*15);border-radius:calc(var(--px)*6);padding:0}
+  .strip{min-height:calc(var(--px)*98);margin-top:calc(var(--px)*24);gap:calc(var(--px)*20);padding:calc(var(--px)*10) calc(var(--px)*26)}
+  .strip .ic{width:calc(var(--px)*60);height:calc(var(--px)*60)}
+  .strip p{font-size:calc(var(--px)*21);line-height:1.35}
+
+  /* audience */
+  .grid-aud{grid-template-columns:repeat(4,1fr);gap:calc(var(--px)*24)}
+  .aud{min-height:calc(var(--px)*310);padding:calc(var(--px)*26)}
+  .aud h3{font-size:calc(var(--px)*25);line-height:1.14;margin-top:calc(var(--px)*20)}
+  .aud p{font-size:calc(var(--px)*18.5);line-height:1.42;margin-top:calc(var(--px)*8)}
+  .stats{grid-template-columns:repeat(4,1fr);gap:0;min-height:calc(var(--px)*200);margin-top:calc(var(--px)*26);padding:calc(var(--px)*26) calc(var(--px)*36);align-items:center}
+  .stat b{font-size:calc(var(--px)*50)}
+  .stat .lbl{font-size:calc(var(--px)*18);margin-top:calc(var(--px)*4)}
+
+  /* cta */
+  #s14 .split{gap:calc(var(--px)*36)}
+  .cta-left{flex:1;min-width:0;display:flex;flex-direction:column}
+  .cta-lead{font-size:calc(var(--px)*22);line-height:1.45;max-width:calc(var(--px)*840)}
+  .contacts{margin-top:calc(var(--px)*24);gap:0}
+  .contact{align-items:center;gap:calc(var(--px)*18);margin-bottom:calc(var(--px)*12)}
+  .contact .ic{width:calc(var(--px)*60);height:calc(var(--px)*60)}
+  .labrow{gap:calc(var(--px)*10)}
+  .contact .lab{font-size:calc(var(--px)*13);letter-spacing:calc(var(--px)*1.6)}
+  .contact a{font-size:calc(var(--px)*23);margin-top:calc(var(--px)*2);text-underline-offset:calc(var(--px)*4)}
+  .copy-btn{font-size:calc(var(--px)*10.5);padding:calc(var(--px)*3) calc(var(--px)*8);border-radius:calc(var(--px)*5);min-height:0}
+  .cta-btns{flex-direction:row;gap:calc(var(--px)*18);margin-top:calc(var(--px)*16)}
+  .cta-btns .btn{width:auto}
+  .cta-pos{font-size:calc(var(--px)*19);line-height:1.4;margin-top:calc(var(--px)*26);max-width:calc(var(--px)*840)}
+  .cta-logo{height:calc(var(--px)*72);margin-top:calc(var(--px)*22)}
+  .btn{min-height:0;height:calc(var(--px)*82);border-radius:calc(var(--px)*6);font-size:calc(var(--px)*16);padding:0 calc(var(--px)*26);letter-spacing:calc(var(--px)*1.5)}
+  .btn-primary{font-size:calc(var(--px)*21);padding:0 calc(var(--px)*36);letter-spacing:calc(var(--px)*1.8)}
+  .btn-ghost{font-size:calc(var(--px)*17);padding:0 calc(var(--px)*30);letter-spacing:calc(var(--px)*1.2)}
+  #s14 .qr-card{width:calc(var(--px)*520);flex:none}
+  #s14 .qr-card img{height:calc(var(--px)*532)}
+
+  /* chrome desktop */
+  .bottomnav{display:none}
+  .topbar{display:flex;position:fixed;top:10px;right:14px;z-index:85;gap:6px;align-items:center}
+  .tb-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 11px;border-radius:9px;background:rgba(16,16,16,.82);border:1px solid var(--bord);color:var(--txt2);font-family:var(--fm);font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;backdrop-filter:blur(8px);transition:color .2s,border-color .2s,background .2s}
+  .tb-btn:hover{color:var(--green);border-color:#3f5a47;background:rgba(20,20,20,.95)}
+  .tb-btn svg{width:17px;height:17px;display:block}
+  .dots{display:flex;position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;flex-direction:column;gap:5px;align-items:flex-end}
+  .dot{width:22px;height:14px;display:flex;align-items:center;justify-content:flex-end;padding:0;position:relative}
+  .dot::before{content:'';width:7px;height:7px;border-radius:99px;background:#3a3a3a;transition:width .3s ease,background .3s ease,box-shadow .3s ease}
+  .dot:hover::before{background:#6b7280}
+  .dot.cur::before{width:20px;background:var(--green);box-shadow:0 0 12px rgba(57,255,106,.45)}
+  .dot span{position:absolute;right:30px;top:50%;transform:translateY(-50%) translateX(6px);font-family:var(--fm);font-size:11px;font-weight:700;color:var(--txt);background:rgba(16,16,16,.95);border:1px solid var(--bord);padding:4px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+  .dot:hover span,.dot:focus-visible span{opacity:1;transform:translateY(-50%) translateX(0)}
+  .fab{right:20px;bottom:20px;width:54px;height:54px}
+  .hint{bottom:24px;font-size:12px}
+  .toast{bottom:84px}
+  .menu-list{grid-template-columns:1fr 1fr;gap:8px 14px;align-content:start}
+  .menu-item{padding:13px 16px;font-size:19px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;translate:none}
+}
 @media print{
-  @page{size:1600px 900px;margin:0}
-  html,body{overflow:visible;background:#0A0A0A;height:auto}
-  .viewport{position:static;display:block}
-  .deck{transform:none!important;width:1600px;height:auto}
-  .slide{position:relative!important;opacity:1!important;visibility:visible!important;transform:none!important;width:1600px;height:900px;page-break-after:always;break-after:page;display:flex!important}
-  .nav,.hint,.progress{display:none!important}
+  .progress,.topbar,.bottomnav,.dots,.hint,.fab,.menu,.toast{display:none!important}
+  .js .reveal{opacity:1!important;translate:none!important}
+  .slide{overflow:visible}
+  .slide::before,.slide::after{display:none}
 }
 </style>
 </head>
 <body>
-<div class="progress"><div id="bar"></div></div>
-<div class="viewport">
-<div class="deck" id="deck">
 
-<!-- 01 · COVER -->
-<section class="slide cover dark active">
-  <div class="cover-head">
-    <img src="assets/kwc-logo.png" alt="KWC Industrial TECH" style="height:88px;width:auto">
-    <div class="toplabel mono">Engenharia mecânica + tecnologia de IA</div>
-  </div>
-  <div class="cover-grid">
-    <div class="cover-left">
-      <div class="kicker mono">Manuais técnicos digitais com QR Code</div>
-      <h1 class="cover-title fh">O manual do seu<br>equipamento, a um<br><span class="tc-green">QR Code</span> de distância.</h1>
-      <p class="cover-sub">Instalação, operação, manutenção e segurança em um manual web moderno — acessível no celular, sem instalar aplicativo, direto do equipamento.</p>
-      <div class="pills">
-        <span class="pill"><i></i>QR Code no equipamento</span>
-        <span class="pill"><i></i>Diagnóstico de falhas</span>
-        <span class="pill"><i></i>Peças com cotação</span>
+<div class="progress" aria-hidden="true"><div id="bar"></div></div>
+
+<header class="topbar" aria-label="Controles da apresentação">
+  <button type="button" class="tb-btn" id="menuBtn" aria-label="Abrir sumário" title="Sumário (M)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span>Sumário</span>
+  </button>
+  <button type="button" class="tb-btn" id="shareBtnTop" aria-label="Compartilhar apresentação" title="Compartilhar (S)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8l7.2-4.2M8.4 13.2l7.2 4.2"/></svg>
+  </button>
+  <button type="button" class="tb-btn" id="fsBtn" aria-label="Tela cheia" title="Tela cheia (F)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
+</header>
+
+<nav class="dots" id="dots" aria-label="Seções da apresentação"></nav>
+
+<nav class="bottomnav" aria-label="Navegação da apresentação">
+  <button type="button" class="bn-btn" id="menuBtnM" aria-label="Abrir sumário">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <span class="bn-sep" aria-hidden="true"></span>
+  <button type="button" class="bn-btn" id="prevBtn" aria-label="Seção anterior">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+  </button>
+  <span class="bn-count" id="bnCount" aria-live="polite"><b>01</b> / 14</span>
+  <button type="button" class="bn-btn" id="nextBtn" aria-label="Próxima seção">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
+  </button>
+  <span class="bn-sep" aria-hidden="true"></span>
+  <button type="button" class="bn-btn" id="shareBtnM" aria-label="Compartilhar apresentação">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8l7.2-4.2M8.4 13.2l7.2 4.2"/></svg>
+  </button>
+</nav>
+
+<div class="hint" id="hint" aria-hidden="true"></div>
+
+<a class="fab" href="https://wa.me/5547997485816?text=Ol%C3%A1%2C%20gostaria%20de%20uma%20proposta%20para%20um%20Manual%20T%C3%A9cnico%20Digital%20para%20meu%20equipamento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <img src="assets/icons/whats-ink.png" alt="">
+</a>
+
+<!-- 01 · ABERTURA -->
+<section class="slide dark" id="s1" data-title="Abertura">
+  <div class="wrap">
+    <div class="cover-head">
+      <img class="logo" src="assets/kwc-logo.png" alt="KWC Industrial TECH">
+      <div class="toplabel mono">Engenharia mecânica + tecnologia de IA</div>
+    </div>
+    <div class="cover-grid">
+      <div class="cover-left">
+        <div class="kicker">Manuais técnicos digitais com QR Code</div>
+        <h1 class="cover-title">O manual do seu<br>equipamento, a um<br><span class="tc-green">QR Code</span> de distância.</h1>
+        <p class="cover-sub">Instalação, operação, manutenção e segurança em um manual web moderno — acessível no celular, sem instalar aplicativo, direto do equipamento.</p>
+        <div class="pills">
+          <button type="button" class="pill" data-go="s3"><i></i>QR Code no equipamento</button>
+          <button type="button" class="pill" data-go="s5"><i></i>Diagnóstico de falhas</button>
+          <button type="button" class="pill" data-go="s6"><i></i>Peças com cotação</button>
+        </div>
+        <div class="cover-brand">
+          <div class="cb-name">KWC Industrial TECH</div>
+          <p>Especialista em manutenção e desenvolvimento de projetos mecânicos com tecnologia de IA.</p>
+          <a href="https://kwcindustrial.tech" target="_blank" rel="noopener">kwcindustrial.tech</a>
+        </div>
       </div>
-      <div class="cover-brand">
-        <div class="fh" style="font-size:21px;font-weight:700">KWC Industrial TECH</div>
-        <p class="muted" style="font-size:16px;margin-top:5px">Especialista em manutenção e desenvolvimento de projetos mecânicos com tecnologia de IA.</p>
-        <a class="mono tc-green" style="font-size:16px;font-weight:700;text-decoration:none;display:inline-block;margin-top:10px" href="https://kwcindustrial.tech" target="_blank" rel="noopener">kwcindustrial.tech</a>
+      <div class="cover-right">
+        <div class="kcard k-greenfull cover-media">
+          <img src="assets/50-geral.jpg" alt="Esteira Arrastadora de Toras 50.1002">
+          <div class="cap">ESTEIRA ARRASTADORA DE TORAS · 50.1002</div>
+        </div>
+        <div class="cover-thumbs">
+          <div class="kcard k-cyan thumb"><img src="assets/60-frontal.jpg" alt="Manual 60.1004"></div>
+          <div class="kcard k-purple thumb"><img src="assets/60-elevada.jpg" alt="Manual 60.1004"></div>
+          <div class="kcard k-amber thumb"><img src="assets/fc-iso.jpg" alt="Manual FC.1001"></div>
+        </div>
+        <div class="cover-note">Manuais já entregues · Engeprak · Hunter · FCOMP</div>
       </div>
     </div>
-    <div class="cover-right">
-      <div class="kcard k-greenfull" style="padding:14px 14px 10px">
-        <img src="assets/50-geral.jpg" alt="Esteira Arrastadora de Toras 50.1002" style="width:100%;height:338px;object-fit:cover;border-radius:6px;display:block">
-        <div class="mono" style="font-size:13px;letter-spacing:1.4px;color:var(--txt2);font-weight:700;padding:12px 6px 4px">ESTEIRA ARRASTADORA DE TORAS · 50.1002</div>
-      </div>
-      <div class="cover-thumbs">
-        <div class="kcard k-cyan thumb"><img src="assets/60-frontal.jpg" alt="Manual 60.1004"></div>
-        <div class="kcard k-purple thumb"><img src="assets/60-elevada.jpg" alt="Manual 60.1004"></div>
-        <div class="kcard k-amber thumb"><img src="assets/fc-iso.jpg" alt="Manual FC.1001"></div>
-      </div>
-      <div class="muted" style="font-size:15px;margin-top:12px">Manuais já entregues · Engeprak · Hunter · FCOMP</div>
-    </div>
   </div>
+  <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">01</span></div>
 </section>
 
 <!-- 02 · PROBLEMA -->
-<section class="slide">
-  <div class="eyebrow">01 · O problema</div>
-  <h1 class="title">Manual que ninguém encontra não protege ninguém</h1>
-  <div class="content">
-    <div style="display:flex;gap:24px;flex:1">
-      <div class="pain-grid">
-        <div class="kcard k-green pain">
-          <div class="ic bg-green"><img src="assets/icons/file-ink.png" alt=""></div>
-          <h3 class="feat-title">PDF perdido</h3>
-          <p class="feat-desc">Manual espalhado em e-mails, pastas e cópias impressas que ninguém sabe onde estão.</p>
+<section class="slide" id="s2" data-title="O problema">
+  <div class="wrap">
+    <div class="eyebrow">01 · O problema</div>
+    <h1 class="title">Manual que ninguém encontra não protege ninguém</h1>
+    <div class="content">
+      <div class="split">
+        <div class="pain-grid stagger">
+          <div class="kcard k-green pain tilt">
+            <div class="ic bg-green"><img src="assets/icons/file-ink.png" alt=""></div>
+            <h3 class="feat-title">PDF perdido</h3>
+            <p class="feat-desc">Manual espalhado em e-mails, pastas e cópias impressas que ninguém sabe onde estão.</p>
+          </div>
+          <div class="kcard k-cyan pain tilt">
+            <div class="ic bg-cyan"><img src="assets/icons/user-ink.png" alt=""></div>
+            <h3 class="feat-title">Operador sem referência</h3>
+            <p class="feat-desc">A dúvida no chão de fábrica vira parada de produção ou operação fora do padrão.</p>
+          </div>
+          <div class="kcard k-amber pain tilt">
+            <div class="ic bg-amber"><img src="assets/icons/wrench-ink.png" alt=""></div>
+            <h3 class="feat-title">Manutenção no improviso</h3>
+            <p class="feat-desc">Peça errada, lubrificante errado e retrabalho na hora de corrigir a falha.</p>
+          </div>
+          <div class="kcard k-pink pain tilt">
+            <div class="ic bg-pink"><img src="assets/icons/alert-ink.png" alt=""></div>
+            <h3 class="feat-title">Risco e passivo</h3>
+            <p class="feat-desc">Procedimentos e itens de NR-12 distantes de quem realmente opera a máquina.</p>
+          </div>
         </div>
-        <div class="kcard k-cyan pain">
-          <div class="ic bg-cyan"><img src="assets/icons/user-ink.png" alt=""></div>
-          <h3 class="feat-title">Operador sem referência</h3>
-          <p class="feat-desc">A dúvida no chão de fábrica vira parada de produção ou operação fora do padrão.</p>
-        </div>
-        <div class="kcard k-amber pain">
-          <div class="ic bg-amber"><img src="assets/icons/wrench-ink.png" alt=""></div>
-          <h3 class="feat-title">Manutenção no improviso</h3>
-          <p class="feat-desc">Peça errada, lubrificante errado e retrabalho na hora de corrigir a falha.</p>
-        </div>
-        <div class="kcard k-pink pain">
-          <div class="ic bg-pink"><img src="assets/icons/alert-ink.png" alt=""></div>
-          <h3 class="feat-title">Risco e passivo</h3>
-          <p class="feat-desc">Procedimentos e itens de NR-12 distantes de quem realmente opera a máquina.</p>
-        </div>
-      </div>
-      <div style="flex:1;display:flex;flex-direction:column;min-width:0">
-        <div class="kcard k-cyan" style="padding:12px">
-          <img src="assets/60-detalhe.jpg" alt="Detalhe do manual 60.1004" style="width:100%;height:342px;object-fit:cover;border-radius:6px;display:block">
-        </div>
-        <div class="muted" style="font-size:15px;margin:10px 2px 16px">Detalhe do manual 60.1004 — rolete e tensionamento de correia</div>
-        <div class="quote">
-          <span class="q">“</span>
-          <p>O manual precisa estar onde a mão alcança: no celular de quem opera.</p>
+        <div class="side">
+          <div class="kcard k-cyan media reveal">
+            <img src="assets/60-detalhe.jpg" alt="Detalhe do manual 60.1004">
+          </div>
+          <div class="cap">Detalhe do manual 60.1004 — rolete e tensionamento de correia</div>
+          <div class="quote reveal">
+            <span class="q">“</span>
+            <p>O manual precisa estar onde a mão alcança: no celular de quem opera.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -260,32 +752,43 @@ h1.title{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:49px;li
 </section>
 
 <!-- 03 · SOLUÇÃO -->
-<section class="slide dark">
-  <div class="eyebrow">02 · A solução</div>
-  <h1 class="title">Um QR Code no equipamento. O manual inteiro na tela.</h1>
-  <div class="content">
-    <div style="display:flex;gap:40px;flex:1">
-      <div style="flex:1;display:flex;flex-direction:column;min-width:0">
-        <div class="step">
-          <div class="numbox">1</div>
-          <div><h3>Aponte a câmera</h3><p>QR Code fixado no equipamento, na placa de identificação ou na etiqueta de patrimônio.</p></div>
+<section class="slide dark" id="s3" data-title="A solução">
+  <div class="wrap">
+    <div class="eyebrow">02 · A solução</div>
+    <h1 class="title">Um QR Code no equipamento. O manual inteiro na tela.</h1>
+    <div class="content">
+      <div class="split">
+        <div class="sol-left">
+          <div class="step reveal">
+            <div class="numbox">1</div>
+            <div>
+              <h3>Aponte a câmera</h3>
+              <p>QR Code fixado no equipamento, na placa de identificação ou na etiqueta de patrimônio.</p>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="numbox">2</div>
+            <div>
+              <h3>O manual abre na hora</h3>
+              <p>Manual web responsivo e personalizado com a identidade da sua empresa: sem app, sem login e sem senha.</p>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="numbox">3</div>
+            <div>
+              <h3>Resolva no chão de fábrica</h3>
+              <p>Procedimento, peça, diagnóstico e segurança na tela de quem precisa.</p>
+            </div>
+          </div>
+          <div class="sol-note reveal">
+            <img src="assets/icons/check-green.png" alt="">
+            <span>Funciona em qualquer celular com câmera e internet — Android ou iPhone.</span>
+          </div>
         </div>
-        <div class="step">
-          <div class="numbox">2</div>
-          <div><h3>O manual abre na hora</h3><p>Manual web responsivo e personalizado com a identidade da sua empresa: sem app, sem login e sem senha.</p></div>
+        <div class="kcard k-greenfull qr-card reveal">
+          <img src="assets/qr-oficial-50.1002.png" alt="Placa QR Code do manual 50.1002">
+          <div class="cap">Placa real do manual 50.1002 · Hunter Engenharia</div>
         </div>
-        <div class="step">
-          <div class="numbox">3</div>
-          <div><h3>Resolva no chão de fábrica</h3><p>Procedimento, peça, diagnóstico e segurança na tela de quem precisa.</p></div>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;margin-top:auto;padding-bottom:6px">
-          <img src="assets/icons/check-green.png" alt="" style="width:28px;height:28px">
-          <span class="muted" style="font-size:19px">Funciona em qualquer celular com câmera e internet — Android ou iPhone.</span>
-        </div>
-      </div>
-      <div class="kcard k-greenfull" style="width:548px;flex:none;padding:16px 14px 12px;display:flex;flex-direction:column;align-items:center">
-        <img src="assets/qr-oficial-50.1002.png" alt="Placa QR Code do manual 50.1002" style="height:530px;width:auto;max-width:100%;box-shadow:0 18px 40px rgba(0,0,0,.5);border-radius:4px">
-        <div class="muted" style="font-size:15px;margin-top:12px;text-align:center">Placa real do manual 50.1002 · Hunter Engenharia</div>
       </div>
     </div>
   </div>
@@ -293,89 +796,118 @@ h1.title{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:49px;li
 </section>
 
 <!-- 04 · CONTEÚDO -->
-<section class="slide">
-  <div class="eyebrow">03 · Conteúdo</div>
-  <h1 class="title">O que vai dentro do manual</h1>
-  <div class="content">
-    <p class="muted" style="font-size:21px">Seis blocos que cobrem todo o ciclo de vida do equipamento.</p>
-    <div class="g3" style="margin-top:22px">
-      <div class="kcard k-green feat-card">
-        <div class="ic bg-green"><img src="assets/icons/book-ink.png" alt=""></div>
-        <h3 class="feat-title">Identificação e dados técnicos</h3>
-        <p class="feat-desc">Ficha do equipamento, códigos, motorização, pneumática, dimensões e itens comerciais.</p>
+<section class="slide" id="s4" data-title="O que vai dentro">
+  <div class="wrap">
+    <div class="eyebrow">03 · Conteúdo</div>
+    <h1 class="title">O que vai dentro do manual</h1>
+    <div class="content">
+      <p class="lead">Seis blocos que cobrem todo o ciclo de vida do equipamento.</p>
+      <div class="grid3 stagger">
+        <div class="kcard k-green feat-card tilt">
+          <div class="ic bg-green"><img src="assets/icons/book-ink.png" alt=""></div>
+          <h3 class="feat-title">Identificação e dados técnicos</h3>
+          <p class="feat-desc">Ficha do equipamento, códigos, motorização, pneumática, dimensões e itens comerciais.</p>
+        </div>
+        <div class="kcard k-cyan feat-card tilt">
+          <div class="ic bg-cyan"><img src="assets/icons/cogs-ink.png" alt=""></div>
+          <h3 class="feat-title">Tração e componentes</h3>
+          <p class="feat-desc">Como o sistema funciona, ajustes, tensionamento e vistas detalhadas de cada conjunto.</p>
+        </div>
+        <div class="kcard k-blue feat-card tilt">
+          <div class="ic bg-blue"><img src="assets/icons/whats-ink.png" alt=""></div>
+          <h3 class="feat-title">Peças com cotação em 1 toque</h3>
+          <p class="feat-desc">Cada item crítico tem código, quantidade e botão que abre o WhatsApp com a mensagem pronta.</p>
+        </div>
+        <div class="kcard k-purple feat-card tilt">
+          <div class="ic bg-purple"><img src="assets/icons/clipboard-ink.png" alt=""></div>
+          <h3 class="feat-title">Operação passo a passo</h3>
+          <p class="feat-desc">Partida, fluxo de trabalho, boas práticas e parada de emergência.</p>
+        </div>
+        <div class="kcard k-pink feat-card tilt">
+          <div class="ic bg-pink"><img src="assets/icons/wrench-ink.png" alt=""></div>
+          <h3 class="feat-title">Manutenção e lubrificação</h3>
+          <p class="feat-desc">Planos por periodicidade e o lubrificante certo para cada ponto do equipamento.</p>
+        </div>
+        <div class="kcard k-amber feat-card tilt">
+          <div class="ic bg-amber"><img src="assets/icons/search-ink.png" alt=""></div>
+          <h3 class="feat-title">Diagnóstico de falhas</h3>
+          <p class="feat-desc">Sintomas pesquisáveis com causas, como verificar, como corrigir e peças envolvidas.</p>
+        </div>
       </div>
-      <div class="kcard k-cyan feat-card">
-        <div class="ic bg-cyan"><img src="assets/icons/cogs-ink.png" alt=""></div>
-        <h3 class="feat-title">Tração e componentes</h3>
-        <p class="feat-desc">Como o sistema funciona, ajustes, tensionamento e vistas detalhadas de cada conjunto.</p>
-      </div>
-      <div class="kcard k-blue feat-card">
-        <div class="ic bg-blue"><img src="assets/icons/whats-ink.png" alt=""></div>
-        <h3 class="feat-title">Peças com cotação em 1 toque</h3>
-        <p class="feat-desc">Cada item crítico tem código, quantidade e botão que abre o WhatsApp com a mensagem pronta.</p>
-      </div>
-      <div class="kcard k-purple feat-card">
-        <div class="ic bg-purple"><img src="assets/icons/clipboard-ink.png" alt=""></div>
-        <h3 class="feat-title">Operação passo a passo</h3>
-        <p class="feat-desc">Partida, fluxo de trabalho, boas práticas e parada de emergência.</p>
-      </div>
-      <div class="kcard k-pink feat-card">
-        <div class="ic bg-pink"><img src="assets/icons/wrench-ink.png" alt=""></div>
-        <h3 class="feat-title">Manutenção e lubrificação</h3>
-        <p class="feat-desc">Planos por periodicidade e o lubrificante certo para cada ponto do equipamento.</p>
-      </div>
-      <div class="kcard k-amber feat-card">
-        <div class="ic bg-amber"><img src="assets/icons/search-ink.png" alt=""></div>
-        <h3 class="feat-title">Diagnóstico de falhas</h3>
-        <p class="feat-desc">Sintomas pesquisáveis com causas, como verificar, como corrigir e peças envolvidas.</p>
-      </div>
+      <p class="also reveal"><b>Também incluso:</b> Segurança NR-12 e LOTO · Busca interna · Vista 3D interativa · Layout responsivo no celular</p>
     </div>
-    <p style="font-size:18.5px;margin-top:24px;color:var(--txt2)"><b class="tc-green">Também incluso:</b> Segurança NR-12 e LOTO · Busca interna · Vista 3D interativa · Layout responsivo no celular</p>
   </div>
   <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">04</span></div>
 </section>
 
 <!-- 05 · DIAGNÓSTICO -->
-<section class="slide dark">
-  <div class="eyebrow">04 · Diagnóstico</div>
-  <h1 class="title">Do sintoma à solução, sem abrir o PDF</h1>
-  <div class="content">
-    <div style="display:flex;gap:28px;flex:1">
-      <div class="kcard k-greenfull mock" style="width:760px;flex:none">
-        <div style="display:flex;gap:12px"><span class="tag" style="background:#0E2A18;border:1px solid #16A34A;color:#39FF6A">PNEUMÁTICA</span><span class="tag" style="background:#2A1518;border:1px solid #5C2630;color:#FF4D5E">PARA A PRODUÇÃO</span></div>
-        <h2 class="fh" style="font-size:42px;font-weight:700;margin-top:14px">Esteira não sobe</h2>
-        <p class="muted" style="font-size:20px;margin-top:4px">Ao liberar a prensa, os braços continuam na posição baixa (espera).</p>
-        <div class="mono" style="font-size:13.5px;font-weight:700;letter-spacing:1.8px;color:var(--green);margin-top:26px">CAUSAS PROVÁVEIS</div>
-        <div style="display:flex;flex-direction:column;gap:9px;margin-top:12px">
-          <div style="display:flex;align-items:center;gap:12px"><span class="mono" style="width:24px;height:24px;border-radius:50%;border:1px solid #3A3A3A;background:#1A1A1A;color:var(--green);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">1</span><span style="font-size:18px">Sem ar na linha ou registro geral fechado</span></div>
-          <div style="display:flex;align-items:center;gap:12px"><span class="mono" style="width:24px;height:24px;border-radius:50%;border:1px solid #3A3A3A;background:#1A1A1A;color:var(--green);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">2</span><span style="font-size:18px">Válvula 24 VCC sem sinal ou bobina queimada</span></div>
-          <div style="display:flex;align-items:center;gap:12px"><span class="mono" style="width:24px;height:24px;border-radius:50%;border:1px solid #3A3A3A;background:#1A1A1A;color:var(--green);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">3</span><span style="font-size:18px">Pressão regulada baixa no FRL ou vazamento</span></div>
+<section class="slide dark" id="s5" data-title="Diagnóstico de falhas">
+  <div class="wrap">
+    <div class="eyebrow">04 · Diagnóstico</div>
+    <h1 class="title">Do sintoma à solução, sem abrir o PDF</h1>
+    <div class="content">
+      <div class="split">
+        <div class="kcard k-greenfull mock reveal">
+          <div class="tagrow">
+            <span class="tag t-green">PNEUMÁTICA</span>
+            <span class="tag t-red">PARA A PRODUÇÃO</span>
+          </div>
+          <h2 class="mh">Esteira não sobe</h2>
+          <p class="msub">Ao liberar a prensa, os braços continuam na posição baixa (espera).</p>
+          <div class="tabs" role="tablist" aria-label="Detalhes da falha">
+            <button type="button" class="tab on" role="tab" aria-selected="true" data-tab="causas">Causas</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="verificar">Como verificar</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="corrigir">Como corrigir</button>
+          </div>
+          <div class="panels">
+            <div class="panel on" role="tabpanel" data-panel="causas">
+              <div class="plabel">CAUSAS PROVÁVEIS</div>
+              <div class="plist">
+                <div class="pitem"><span class="pn">1</span><span class="pt">Sem ar na linha ou registro geral fechado</span></div>
+                <div class="pitem"><span class="pn">2</span><span class="pt">Válvula 24 VCC sem sinal ou bobina queimada</span></div>
+                <div class="pitem"><span class="pn">3</span><span class="pt">Pressão regulada baixa no FRL ou vazamento</span></div>
+              </div>
+            </div>
+            <div class="panel" role="tabpanel" data-panel="verificar">
+              <div class="plabel">COMO VERIFICAR</div>
+              <div class="plist">
+                <div class="pitem"><span class="pn">1</span><span class="pt">Confira a pressão no manômetro do FRL (acima de 6 bar)</span></div>
+                <div class="pitem"><span class="pn">2</span><span class="pt">Meça 24 VCC na bobina da válvula durante o acionamento</span></div>
+                <div class="pitem"><span class="pn">3</span><span class="pt">Teste o registro geral e procure vazamentos audíveis</span></div>
+              </div>
+            </div>
+            <div class="panel" role="tabpanel" data-panel="corrigir">
+              <div class="plabel">COMO CORRIGIR</div>
+              <div class="plist">
+                <div class="pitem"><span class="pn">1</span><span class="pt">Ajuste o FRL ou substitua o filtro obstruído</span></div>
+                <div class="pitem"><span class="pn">2</span><span class="pt">Troque a válvula solenóide 52S30038 (cotação no manual)</span></div>
+                <div class="pitem"><span class="pn">3</span><span class="pt">Reaperte conexões e teste o ciclo sem carga</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="pieces">
+            <div class="pl">PEÇAS ENVOLVIDAS</div>
+            <div class="pv">Válvula solenóide 52S30038 24 VCC · FRL PCA-1/2-D-MIDI-ST</div>
+            <div class="pn2">Botão de cotação abre o WhatsApp com o item e o equipamento.</div>
+          </div>
         </div>
-        <div class="tabs">
-          <span class="tab on">Causas</span><span class="tab">Como verificar</span><span class="tab">Como corrigir</span>
-        </div>
-        <div style="border:1px solid var(--bord2);background:var(--bg0);border-radius:10px;padding:16px 20px;margin-top:auto">
-          <div class="mono" style="font-size:12.5px;font-weight:700;letter-spacing:1.5px;color:var(--cyan)">PEÇAS ENVOLVIDAS</div>
-          <div style="font-size:18px;font-weight:700;margin-top:6px">Válvula solenóide 52S30038 24 VCC · FRL PCA-1/2-D-MIDI-ST</div>
-          <div class="muted" style="font-size:15.5px;margin-top:5px">Botão de cotação abre o WhatsApp com o item e o equipamento.</div>
-        </div>
-      </div>
-      <div style="flex:1;display:flex;flex-direction:column;gap:30px;padding-top:6px;min-width:0">
-        <div class="frow">
-          <div class="ic bg-green"><img src="assets/icons/search-ink.png" alt=""></div>
-          <div><h3 class="feat-title">Busca por sintoma ou sistema</h3><p class="feat-desc">Filtre por pneumática, tração, correias, mancais, processo ou digite o termo.</p></div>
-        </div>
-        <div class="frow">
-          <div class="ic bg-cyan"><img src="assets/icons/list-ink.png" alt=""></div>
-          <div><h3 class="feat-title">Falhas já estruturadas</h3><p class="feat-desc">Causas prováveis, como verificar, como corrigir e peças em cada item.</p></div>
-        </div>
-        <div class="frow">
-          <div class="ic bg-purple"><img src="assets/icons/whats-ink.png" alt=""></div>
-          <div><h3 class="feat-title">Da falha direto para a peça</h3><p class="feat-desc">A correção sugere o item e abre a cotação no WhatsApp.</p></div>
-        </div>
-        <div class="frow">
-          <div class="ic bg-amber"><img src="assets/icons/alert-ink.png" alt=""></div>
-          <div><h3 class="feat-title">19 falhas mapeadas</h3><p class="feat-desc">No manual 60.1004, da esteira que não sobe à chapa empenada.</p></div>
+        <div class="diag-list stagger">
+          <div class="frow">
+            <div class="ic bg-green"><img src="assets/icons/search-ink.png" alt=""></div>
+            <div><h3 class="feat-title">Busca por sintoma ou sistema</h3><p class="feat-desc">Filtre por pneumática, tração, correias, mancais, processo ou digite o termo.</p></div>
+          </div>
+          <div class="frow">
+            <div class="ic bg-cyan"><img src="assets/icons/list-ink.png" alt=""></div>
+            <div><h3 class="feat-title">Falhas já estruturadas</h3><p class="feat-desc">Causas prováveis, como verificar, como corrigir e peças em cada item.</p></div>
+          </div>
+          <div class="frow">
+            <div class="ic bg-purple"><img src="assets/icons/whats-ink.png" alt=""></div>
+            <div><h3 class="feat-title">Da falha direto para a peça</h3><p class="feat-desc">A correção sugere o item e abre a cotação no WhatsApp.</p></div>
+          </div>
+          <div class="frow">
+            <div class="ic bg-amber"><img src="assets/icons/alert-ink.png" alt=""></div>
+            <div><h3 class="feat-title">19 falhas mapeadas</h3><p class="feat-desc">No manual 60.1004, da esteira que não sobe à chapa empenada.</p></div>
+          </div>
         </div>
       </div>
     </div>
@@ -384,44 +916,46 @@ h1.title{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:49px;li
 </section>
 
 <!-- 06 · PEÇAS & COTAÇÃO -->
-<section class="slide">
-  <div class="eyebrow">05 · Peças &amp; pós-venda</div>
-  <h1 class="title">Peça certa. Cotação em um toque.</h1>
-  <div class="content">
-    <div style="display:flex;gap:30px;flex:1">
-      <div style="flex:1;display:flex;flex-direction:column;min-width:0">
-        <p class="muted" style="font-size:22px;line-height:1.45;max-width:800px">Cada item crítico do manual já traz código, especificação, quantidade e fornecedor — com um botão que abre o WhatsApp com o pedido escrito.</p>
-        <div style="display:flex;flex-direction:column;gap:28px;margin-top:34px">
-          <div class="frow">
-            <div class="ic bg-green"><img src="assets/icons/layers-ink.png" alt=""></div>
-            <div><h3 class="feat-title">Catálogo vinculado à lista de materiais</h3><p class="feat-desc">Itens críticos cruzados com a BOM e com as propostas dos fornecedores.</p></div>
-          </div>
-          <div class="frow">
-            <div class="ic bg-cyan"><img src="assets/icons/whats-ink.png" alt=""></div>
-            <div><h3 class="feat-title">Mensagem pronta no WhatsApp</h3><p class="feat-desc">O cliente não digita código: o botão já leva item, quantidade e equipamento.</p></div>
-          </div>
-          <div class="frow">
-            <div class="ic bg-amber"><img src="assets/icons/chart-ink.png" alt=""></div>
-            <div><h3 class="feat-title">Mais vendas de peças de reposição</h3><p class="feat-desc">O pedido chega certo e a venda fica com quem fabricou o equipamento.</p></div>
-          </div>
-        </div>
-        <p class="muted" style="font-size:17.5px;line-height:1.45;margin-top:auto;max-width:760px">Aplicável a peças, cilindros, correias, rolamentos, mancais, correntes e conjuntos fabricados sob medida.</p>
-      </div>
-      <div style="width:470px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center">
-        <div class="phone">
-          <div class="screen">
-            <div style="display:flex;align-items:center;gap:10px"><span style="width:16px;height:16px;border-radius:50%;background:#25D366;display:inline-block"></span><b style="font-size:15px">WhatsApp · KWC</b></div>
-            <div class="mono" style="font-size:11px;font-weight:700;letter-spacing:1.3px;color:#16A34A;text-align:center;margin-top:18px">MENSAGEM PRÉ-PREENCHIDA</div>
-            <div class="bubble">Olá, preciso cotar 2× Cilindro DS2C-80-350-M-C para a esteira 60.1004.</div>
-            <div class="wa-btn">Abrir WhatsApp</div>
-            <div class="itembox">
-              <div class="mono" style="font-size:10.5px;font-weight:700;letter-spacing:1.2px;color:#16A34A">ITEM DO MANUAL</div>
-              <div style="font-size:15.5px;font-weight:700;margin-top:4px">Cilindro DS2C-80-350-M-C</div>
-              <div style="font-size:13.5px;color:#4B5563;margin-top:2px">Klein 038609 · Qtd. 2</div>
+<section class="slide" id="s6" data-title="Peças &amp; cotação">
+  <div class="wrap">
+    <div class="eyebrow">05 · Peças &amp; pós-venda</div>
+    <h1 class="title">Peça certa. Cotação em um toque.</h1>
+    <div class="content">
+      <div class="split">
+        <div class="parts-left">
+          <p class="lead">Cada item crítico do manual já traz código, especificação, quantidade e fornecedor — com um botão que abre o WhatsApp com o pedido escrito.</p>
+          <div class="parts-list stagger">
+            <div class="frow">
+              <div class="ic bg-green"><img src="assets/icons/layers-ink.png" alt=""></div>
+              <div><h3 class="feat-title">Catálogo vinculado à lista de materiais</h3><p class="feat-desc">Itens críticos cruzados com a BOM e com as propostas dos fornecedores.</p></div>
+            </div>
+            <div class="frow">
+              <div class="ic bg-cyan"><img src="assets/icons/whats-ink.png" alt=""></div>
+              <div><h3 class="feat-title">Mensagem pronta no WhatsApp</h3><p class="feat-desc">O cliente não digita código: o botão já leva item, quantidade e equipamento.</p></div>
+            </div>
+            <div class="frow">
+              <div class="ic bg-amber"><img src="assets/icons/chart-ink.png" alt=""></div>
+              <div><h3 class="feat-title">Mais vendas de peças de reposição</h3><p class="feat-desc">O pedido chega certo e a venda fica com quem fabricou o equipamento.</p></div>
             </div>
           </div>
+          <p class="tail">Aplicável a peças, cilindros, correias, rolamentos, mancais, correntes e conjuntos fabricados sob medida.</p>
         </div>
-        <div class="muted" style="font-size:15px;margin-top:12px">Exemplo real do manual 60.1004</div>
+        <div class="phone-col reveal">
+          <div class="phone">
+            <div class="screen">
+              <div class="wa-head"><i></i><b>WhatsApp · KWC</b></div>
+              <div class="wa-kick">MENSAGEM PRÉ-PREENCHIDA</div>
+              <div class="bubble">Olá, preciso cotar 2× Cilindro DS2C-80-350-M-C para a esteira 60.1004.</div>
+              <a class="wa-btn" href="https://wa.me/5547997485816?text=Ol%C3%A1%2C%20preciso%20cotar%202%C3%97%20Cilindro%20DS2C-80-350-M-C%20para%20a%20esteira%2060.1004." target="_blank" rel="noopener">Abrir WhatsApp</a>
+              <div class="itembox">
+                <div class="ik">ITEM DO MANUAL</div>
+                <div class="in">Cilindro DS2C-80-350-M-C</div>
+                <div class="is">Klein 038609 · Qtd. 2</div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-cap">Exemplo real do manual 60.1004</div>
+        </div>
       </div>
     </div>
   </div>
@@ -429,33 +963,44 @@ h1.title{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:49px;li
 </section>
 
 <!-- 07 · OPORTUNIDADE DE VENDAS -->
-<section class="slide dark">
-  <div class="eyebrow">06 · Oportunidade de vendas</div>
-  <h1 class="title">Cada peça vendida começa no manual</h1>
-  <div class="content">
-    <div style="display:flex;gap:36px;flex:1">
-      <div style="flex:1;display:flex;flex-direction:column;min-width:0;padding-top:8px">
-        <h2 class="fh" style="font-size:44px;font-weight:700;line-height:1.16;max-width:840px">Você já <span class="tc-green">perdeu orçamento</span> de peças de reposição do seu próprio equipamento?</h2>
-        <p class="muted" style="font-size:21px;line-height:1.46;margin-top:34px;max-width:840px">Quando o cliente não acha o código da peça, ele liga para quem? Para o fabricante. Se o manual está no equipamento, com o código, a foto e o botão de cotação, a dúvida vira pedido — e o pedido chega para você.</p>
-        <div style="display:flex;align-items:center;gap:10px;margin-top:40px">
-          <div class="flowbox"><b>1</b><span>Encontra a peça</span></div>
-          <img class="flow-arrow" src="assets/icons/arrow-green.png" alt="">
-          <div class="flowbox"><b>2</b><span>Cota com você</span></div>
-          <img class="flow-arrow" src="assets/icons/arrow-green.png" alt="">
-          <div class="flowbox last"><b>3</b><span>Compra com você</span></div>
+<section class="slide dark" id="s7" data-title="Oportunidade de vendas">
+  <div class="wrap">
+    <div class="eyebrow">06 · Oportunidade de vendas</div>
+    <h1 class="title">Cada peça vendida começa no manual</h1>
+    <div class="content">
+      <div class="split">
+        <div class="opp-left">
+          <h2 class="opp-q">Você já <span class="tc-green">perdeu orçamento</span> de peças de reposição do seu próprio equipamento?</h2>
+          <p class="opp-p">Quando o cliente não acha o código da peça, ele liga para quem? Para o fabricante. Se o manual está no equipamento, com o código, a foto e o botão de cotação, a dúvida vira pedido — e o pedido chega para você.</p>
+          <div class="flow reveal">
+            <div class="flowbox"><b>1</b><span>Encontra a peça</span></div>
+            <img class="flow-arrow" src="assets/icons/arrow-green.png" alt="">
+            <div class="flowbox"><b>2</b><span>Cota com você</span></div>
+            <img class="flow-arrow" src="assets/icons/arrow-green.png" alt="">
+            <div class="flowbox last"><b>3</b><span>Compra com você</span></div>
+          </div>
+          <p class="opp-tail">O manual deixa de ser custo de documentação e passa a gerar venda de peças de reposição.</p>
         </div>
-        <p class="muted" style="font-size:19px;line-height:1.42;margin-top:28px;max-width:840px">O manual deixa de ser custo de documentação e passa a gerar venda de peças de reposição.</p>
-      </div>
-      <div class="kcard k-greenfull" style="width:552px;flex:none;padding:30px 32px;display:flex;flex-direction:column">
-        <div class="mono" style="font-size:14.5px;font-weight:700;letter-spacing:1.8px;color:var(--green)">O QUE MUDA PARA O SEU NEGÓCIO</div>
-        <h3 class="fh" style="font-size:36px;font-weight:700;line-height:1.12;margin-top:10px">Mais vendas de peças de reposição</h3>
-        <p class="muted" style="font-size:17.5px;line-height:1.42;margin-top:12px">Porque o cliente certamente vai cotar as peças do seu equipamento — e é muito melhor que ele cote com você.</p>
-        <div style="display:flex;flex-direction:column;gap:16px;margin-top:24px">
-          <div style="display:flex;gap:14px;align-items:flex-start"><div class="ic bg-green" style="width:46px;height:46px"><img src="assets/icons/cube-ink.png" alt=""></div><div><div class="fh" style="font-size:20px;font-weight:700">Catálogo vinculado à BOM</div><div class="muted" style="font-size:16px;margin-top:2px">Cada item com código, quantidade e especificação.</div></div></div>
-          <div style="display:flex;gap:14px;align-items:flex-start"><div class="ic bg-cyan" style="width:46px;height:46px"><img src="assets/icons/whats-ink.png" alt=""></div><div><div class="fh" style="font-size:20px;font-weight:700">Cotação em 1 toque</div><div class="muted" style="font-size:16px;margin-top:2px">O cliente fala direto com você, sem procurar contato.</div></div></div>
-          <div style="display:flex;gap:14px;align-items:flex-start"><div class="ic bg-amber" style="width:46px;height:46px"><img src="assets/icons/chart-ink.png" alt=""></div><div><div class="fh" style="font-size:20px;font-weight:700">Venda que fica em casa</div><div class="muted" style="font-size:16px;margin-top:2px">A peça do seu equipamento é vendida por quem o fabricou.</div></div></div>
+        <div class="kcard k-greenfull opp-card reveal">
+          <div class="oc-k">O QUE MUDA PARA O SEU NEGÓCIO</div>
+          <h3>Mais vendas de peças de reposição</h3>
+          <p class="oc-p">Porque o cliente certamente vai cotar as peças do seu equipamento — e é muito melhor que ele cote com você.</p>
+          <div class="opp-list">
+            <div class="opp-item">
+              <div class="ic bg-green"><img src="assets/icons/cube-ink.png" alt=""></div>
+              <div><div class="ot">Catálogo vinculado à BOM</div><div class="od">Cada item com código, quantidade e especificação.</div></div>
+            </div>
+            <div class="opp-item">
+              <div class="ic bg-cyan"><img src="assets/icons/whats-ink.png" alt=""></div>
+              <div><div class="ot">Cotação em 1 toque</div><div class="od">O cliente fala direto com você, sem procurar contato.</div></div>
+            </div>
+            <div class="opp-item">
+              <div class="ic bg-amber"><img src="assets/icons/chart-ink.png" alt=""></div>
+              <div><div class="ot">Venda que fica em casa</div><div class="od">A peça do seu equipamento é vendida por quem o fabricou.</div></div>
+            </div>
+          </div>
+          <div class="oc-foot">Manual digital = canal de venda de peças.</div>
         </div>
-        <div class="mono" style="font-size:14.5px;font-weight:700;color:var(--green);margin-top:auto;padding-top:16px">Manual digital = canal de venda de peças.</div>
       </div>
     </div>
   </div>
@@ -463,35 +1008,37 @@ h1.title{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:49px;li
 </section>
 
 <!-- 08 · PERSONALIZAÇÃO & INTEGRAÇÕES -->
-<section class="slide">
-  <div class="eyebrow">07 · Personalização &amp; integrações</div>
-  <h1 class="title">Sua identidade visual e sua manutenção no QR Code</h1>
-  <div class="content">
-    <div style="display:flex;gap:40px;flex:1">
-      <div class="kcard k-greenfull" style="width:504px;flex:none;padding:14px;display:flex;flex-direction:column;align-items:center">
-        <img src="assets/qr-oficial-50.1002.png" alt="Placa oficial do manual 50.1002" style="height:520px;width:auto;max-width:100%;box-shadow:0 18px 40px rgba(0,0,0,.5);border-radius:4px">
-        <div class="muted" style="font-size:15px;margin-top:10px;text-align:center">Placa oficial do manual 50.1002 · Hunter Engenharia</div>
-      </div>
-      <div style="flex:1;display:flex;flex-direction:column;gap:26px;padding-top:4px;min-width:0">
-        <div class="frow">
-          <div class="ic bg-green"><img src="assets/icons/img-ink.png" alt=""></div>
-          <div><h3 class="feat-title">Identidade visual 100% sua</h3><p class="feat-desc">Cores, logotipo, fontes e tom de voz da sua empresa. O manual parece um produto seu, não um PDF genérico.</p></div>
+<section class="slide" id="s8" data-title="Personalização &amp; integrações">
+  <div class="wrap">
+    <div class="eyebrow">07 · Personalização &amp; integrações</div>
+    <h1 class="title">Sua identidade visual e sua manutenção no QR Code</h1>
+    <div class="content">
+      <div class="split">
+        <div class="kcard k-greenfull qr-card reveal">
+          <img src="assets/qr-oficial-50.1002.png" alt="Placa oficial do manual 50.1002">
+          <div class="cap">Placa oficial do manual 50.1002 · Hunter Engenharia</div>
         </div>
-        <div class="frow">
-          <div class="ic bg-cyan"><img src="assets/icons/qr-ink.png" alt=""></div>
-          <div><h3 class="feat-title">QR Code pronto para aplicar</h3><p class="feat-desc">Adesivo, placa metálica, etiqueta de patrimônio ou gravação direto no equipamento.</p></div>
-        </div>
-        <div class="frow">
-          <div class="ic bg-blue"><img src="assets/icons/clipboard-ink.png" alt=""></div>
-          <div><h3 class="feat-title">Checklists de manutenção</h3><p class="feat-desc">Rotinas de inspeção e lubrificação por período, com itens marcáveis na tela.</p></div>
-        </div>
-        <div class="frow">
-          <div class="ic bg-purple"><img src="assets/icons/file-ink.png" alt=""></div>
-          <div><h3 class="feat-title">Anotações e histórico</h3><p class="feat-desc">Registro de ocorrências e observações junto ao item do manual, para consultar depois.</p></div>
-        </div>
-        <div class="frow">
-          <div class="ic bg-amber"><img src="assets/icons/sync-ink.png" alt=""></div>
-          <div><h3 class="feat-title">Integração com o seu sistema</h3><p class="feat-desc">ERP ou sistema de manutenção: o manual conversa com os dados e processos que você já usa.</p></div>
+        <div class="pers-list stagger">
+          <div class="frow">
+            <div class="ic bg-green"><img src="assets/icons/img-ink.png" alt=""></div>
+            <div><h3 class="feat-title">Identidade visual 100% sua</h3><p class="feat-desc">Cores, logotipo, fontes e tom de voz da sua empresa. O manual parece um produto seu, não um PDF genérico.</p></div>
+          </div>
+          <div class="frow">
+            <div class="ic bg-cyan"><img src="assets/icons/qr-ink.png" alt=""></div>
+            <div><h3 class="feat-title">QR Code pronto para aplicar</h3><p class="feat-desc">Adesivo, placa metálica, etiqueta de patrimônio ou gravação direto no equipamento.</p></div>
+          </div>
+          <div class="frow">
+            <div class="ic bg-blue"><img src="assets/icons/clipboard-ink.png" alt=""></div>
+            <div><h3 class="feat-title">Checklists de manutenção</h3><p class="feat-desc">Rotinas de inspeção e lubrificação por período, com itens marcáveis na tela.</p></div>
+          </div>
+          <div class="frow">
+            <div class="ic bg-purple"><img src="assets/icons/file-ink.png" alt=""></div>
+            <div><h3 class="feat-title">Anotações e histórico</h3><p class="feat-desc">Registro de ocorrências e observações junto ao item do manual, para consultar depois.</p></div>
+          </div>
+          <div class="frow">
+            <div class="ic bg-amber"><img src="assets/icons/sync-ink.png" alt=""></div>
+            <div><h3 class="feat-title">Integração com o seu sistema</h3><p class="feat-desc">ERP ou sistema de manutenção: o manual conversa com os dados e processos que você já usa.</p></div>
+          </div>
         </div>
       </div>
     </div>
@@ -500,35 +1047,45 @@ h1.title{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:49px;li
 </section>
 
 <!-- 09 · EXPERIÊNCIA 3D -->
-<section class="slide dark">
-  <div class="eyebrow">08 · Experiência 3D</div>
-  <h1 class="title">Veja o equipamento em 3D, dentro do manual</h1>
-  <div class="content">
-    <div style="display:flex;gap:32px;flex:1">
-      <div style="width:744px;flex:none;display:flex;flex-direction:column">
-        <div class="kcard k-cyan" style="padding:12px">
-          <img src="assets/fc-iso.jpg" alt="Vista 3D interativa do manual FC.1001" style="width:100%;height:562px;object-fit:cover;border-radius:6px;display:block">
+<section class="slide dark" id="s9" data-title="Experiência 3D">
+  <div class="wrap">
+    <div class="eyebrow">08 · Experiência 3D</div>
+    <h1 class="title">Veja o equipamento em 3D, dentro do manual</h1>
+    <div class="content">
+      <div class="split">
+        <div class="viewer-wrap">
+          <div class="kcard k-cyan viewer-card reveal">
+            <div class="stage">
+              <img id="fcImg" src="assets/fc-iso.jpg" alt="Vista 3D interativa do manual FC.1001">
+              <span class="vexp"><i></i>Prévia interativa</span>
+              <div class="vctrl" role="group" aria-label="Controles da vista 3D">
+                <button type="button" class="vbtn" data-view="rot">Girar</button>
+                <button type="button" class="vbtn" data-view="zoom">Aproximar</button>
+                <button type="button" class="vbtn" data-view="reset">Restaurar</button>
+              </div>
+            </div>
+          </div>
+          <div class="vcap">Manual FC.1001 · FCOMP — vista 3D interativa do conjunto</div>
         </div>
-        <div class="muted" style="font-size:15px;margin-top:12px">Manual FC.1001 · FCOMP — vista 3D interativa do conjunto</div>
-      </div>
-      <div style="flex:1;display:flex;flex-direction:column;min-width:0">
-        <p class="muted" style="font-size:21px;line-height:1.46">Um modelo 3D navegável integrado ao manual: gire, aproxime e selecione cada peça para entender o conjunto ou orientar a manutenção.</p>
-        <div style="display:flex;flex-direction:column;gap:24px;margin-top:32px">
-          <div class="frow">
-            <div class="ic bg-cyan"><img src="assets/icons/cube-ink.png" alt=""></div>
-            <div><h3 class="feat-title">Gire e aproxime</h3><p class="feat-desc">Arraste para girar, scroll para zoom e clique direito para deslocar.</p></div>
-          </div>
-          <div class="frow">
-            <div class="ic bg-green"><img src="assets/icons/hand-ink.png" alt=""></div>
-            <div><h3 class="feat-title">Selecione a peça</h3><p class="feat-desc">Clique para identificar o componente e ocultá-lo da vista.</p></div>
-          </div>
-          <div class="frow">
-            <div class="ic bg-purple"><img src="assets/icons/eye-ink.png" alt=""></div>
-            <div><h3 class="feat-title">Veja por dentro</h3><p class="feat-desc">Toque de novo no mesmo ponto para alternar entre peças sobrepostas.</p></div>
-          </div>
-          <div class="frow">
-            <div class="ic bg-amber"><img src="assets/icons/layers-ink.png" alt=""></div>
-            <div><h3 class="feat-title">Exiba tudo de volta</h3><p class="feat-desc">Um clique restaura o conjunto completo para continuar a inspeção.</p></div>
+        <div class="vtext">
+          <p class="vlead">Um modelo 3D navegável integrado ao manual: gire, aproxime e selecione cada peça para entender o conjunto ou orientar a manutenção.</p>
+          <div class="vlist stagger">
+            <div class="frow">
+              <div class="ic bg-cyan"><img src="assets/icons/cube-ink.png" alt=""></div>
+              <div><h3 class="feat-title">Gire e aproxime</h3><p class="feat-desc">Arraste para girar, scroll para zoom e clique direito para deslocar.</p></div>
+            </div>
+            <div class="frow">
+              <div class="ic bg-green"><img src="assets/icons/hand-ink.png" alt=""></div>
+              <div><h3 class="feat-title">Selecione a peça</h3><p class="feat-desc">Clique para identificar o componente e ocultá-lo da vista.</p></div>
+            </div>
+            <div class="frow">
+              <div class="ic bg-purple"><img src="assets/icons/eye-ink.png" alt=""></div>
+              <div><h3 class="feat-title">Veja por dentro</h3><p class="feat-desc">Toque de novo no mesmo ponto para alternar entre peças sobrepostas.</p></div>
+            </div>
+            <div class="frow">
+              <div class="ic bg-amber"><img src="assets/icons/layers-ink.png" alt=""></div>
+              <div><h3 class="feat-title">Exiba tudo de volta</h3><p class="feat-desc">Um clique restaura o conjunto completo para continuar a inspeção.</p></div>
+            </div>
           </div>
         </div>
       </div>
@@ -538,72 +1095,76 @@ h1.title{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:49px;li
 </section>
 
 <!-- 10 · CASES -->
-<section class="slide">
-  <div class="eyebrow">09 · Cases</div>
-  <h1 class="title">Manuais reais, entregues e no ar</h1>
-  <div class="content">
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
-      <article class="kcard k-green case">
-        <img class="case-img" src="assets/60-frontal.jpg" alt="Manual 60.1004 Engeprak">
-        <div class="case-body">
-          <div class="mono tc-green" style="font-size:13px;font-weight:700;letter-spacing:1.6px">ENGEPRAK ENGENHARIA</div>
-          <h3>Esteira de Resfriamento de Compensados</h3>
-          <p>Processo pós-prensa, pneumática, correias, itens comerciais com cotação e 19 falhas mapeadas.</p>
-          <div class="case-meta">60.1004 · 165.0001.03.00</div>
-          <a class="case-link" href="https://kwctech.github.io/manual-60-1004-esteira-resfriamento/" target="_blank" rel="noopener">Abrir manual no navegador</a>
-        </div>
-      </article>
-      <article class="kcard k-cyan case">
-        <img class="case-img" src="assets/50-unitisador.jpg" alt="Manual 50.1002 Hunter">
-        <div class="case-body">
-          <div class="mono tc-cyan" style="font-size:13px;font-weight:700;letter-spacing:1.6px">HUNTER ENGENHARIA</div>
-          <h3>Esteira Arrastadora de Toras</h3>
-          <p>Dois módulos, unitizador, dois tombadores e reposição detalhada por conjunto (tombador, unitizador, cabeceiras e corrente).</p>
-          <div class="case-meta">50.1002 · 3 correntes ASA 2120</div>
-          <a class="case-link" href="https://kwcindustrialtech.github.io/manual-50-1002-esteira-arrastadora/" target="_blank" rel="noopener">Abrir manual no navegador</a>
-        </div>
-      </article>
-      <article class="kcard k-amber case">
-        <img class="case-img" src="assets/fc-tracao.jpg" alt="Manual FC.1001 FCOMP">
-        <div class="case-body">
-          <div class="mono tc-amber" style="font-size:13px;font-weight:700;letter-spacing:1.6px">FCOMP</div>
-          <h3>Esteira Transportadora de Pacotes</h3>
-          <p>Três correntes ASA 100, plano de lubrificação por hora e vista 3D interativa do conjunto.</p>
-          <div class="case-meta">FC.1001 · vista 3D interativa</div>
-          <a class="case-link" href="https://kwcindustrialtech.github.io/FC.1001/" target="_blank" rel="noopener">Abrir manual no navegador</a>
-        </div>
-      </article>
+<section class="slide" id="s10" data-title="Cases">
+  <div class="wrap">
+    <div class="eyebrow">09 · Cases</div>
+    <h1 class="title">Manuais reais, entregues e no ar</h1>
+    <div class="content">
+      <div class="grid-cases stagger">
+        <article class="kcard k-green case tilt">
+          <img class="case-img" src="assets/60-frontal.jpg" alt="Manual 60.1004 Engeprak">
+          <div class="case-body">
+            <div class="case-co tc-green">ENGEPRAK ENGENHARIA</div>
+            <h3>Esteira de Resfriamento de Compensados</h3>
+            <p>Processo pós-prensa, pneumática, correias, itens comerciais com cotação e 19 falhas mapeadas.</p>
+            <div class="case-meta">60.1004 · 165.0001.03.00</div>
+            <a class="case-link" href="https://kwctech.github.io/manual-60-1004-esteira-resfriamento/" target="_blank" rel="noopener" aria-label="Abrir manual 60.1004 no navegador">Abrir manual no navegador</a>
+          </div>
+        </article>
+        <article class="kcard k-cyan case tilt">
+          <img class="case-img" src="assets/50-unitisador.jpg" alt="Manual 50.1002 Hunter">
+          <div class="case-body">
+            <div class="case-co tc-cyan">HUNTER ENGENHARIA</div>
+            <h3>Esteira Arrastadora de Toras</h3>
+            <p>Dois módulos, unitizador, dois tombadores e reposição detalhada por conjunto (tombador, unitizador, cabeceiras e corrente).</p>
+            <div class="case-meta">50.1002 · 3 correntes ASA 2120</div>
+            <a class="case-link" href="https://kwcindustrialtech.github.io/manual-50-1002-esteira-arrastadora/" target="_blank" rel="noopener" aria-label="Abrir manual 50.1002 no navegador">Abrir manual no navegador</a>
+          </div>
+        </article>
+        <article class="kcard k-amber case tilt">
+          <img class="case-img" src="assets/fc-tracao.jpg" alt="Manual FC.1001 FCOMP">
+          <div class="case-body">
+            <div class="case-co tc-amber">FCOMP</div>
+            <h3>Esteira Transportadora de Pacotes</h3>
+            <p>Três correntes ASA 100, plano de lubrificação por hora e vista 3D interativa do conjunto.</p>
+            <div class="case-meta">FC.1001 · vista 3D interativa</div>
+            <a class="case-link" href="https://kwcindustrialtech.github.io/FC.1001/" target="_blank" rel="noopener" aria-label="Abrir manual FC.1001 no navegador">Abrir manual no navegador</a>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
   <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">10</span></div>
 </section>
 
 <!-- 11 · COMPARATIVO -->
-<section class="slide">
-  <div class="eyebrow">10 · Comparativo</div>
-  <h1 class="title">Do PDF esquecido ao manual que trabalha por você</h1>
-  <div class="content">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
-      <div class="kcard k-steel cmp" style="background:#101010;border-color:#262626">
-        <div class="mono" style="font-size:14.5px;font-weight:700;letter-spacing:1.8px;color:var(--mut)">MANUAL EM PDF OU PAPEL</div>
-        <h3 class="fh" style="font-size:34px;font-weight:700;margin-top:6px;color:var(--txt2)">O jeito antigo</h3>
-        <div class="crow"><img src="assets/icons/times-muted.png" alt=""><div><div class="clabel" style="color:var(--mut)">ACESSO</div><div class="ctext muted">Arquivo em e-mail, pasta compartilhada ou cópia impressa.</div></div></div>
-        <div class="crow"><img src="assets/icons/times-muted.png" alt=""><div><div class="clabel" style="color:var(--mut)">ATUALIZAÇÃO</div><div class="ctext muted">Alterou? Reimprime e redistribui para todo mundo.</div></div></div>
-        <div class="crow"><img src="assets/icons/times-muted.png" alt=""><div><div class="clabel" style="color:var(--mut)">PEÇAS</div><div class="ctext muted">Procura o código no PDF e monta o pedido por e-mail.</div></div></div>
-        <div class="crow"><img src="assets/icons/times-muted.png" alt=""><div><div class="clabel" style="color:var(--mut)">DIAGNÓSTICO</div><div class="ctext muted">Folheia páginas até achar o sintoma parecido.</div></div></div>
-        <div class="crow"><img src="assets/icons/times-muted.png" alt=""><div><div class="clabel" style="color:var(--mut)">SEGURANÇA</div><div class="ctext muted">NR-12 e LOTO longe de quem opera a máquina.</div></div></div>
-        <div class="crow"><img src="assets/icons/times-muted.png" alt=""><div><div class="clabel" style="color:var(--mut)">APRESENTAÇÃO</div><div class="ctext muted">Documento genérico, sem a cara da sua empresa.</div></div></div>
-      </div>
-      <div class="kcard k-greenfull cmp" style="background:#0F1A12;border-color:#1F4A2C">
-        <img src="assets/icons/qr-green.png" alt="" style="position:absolute;top:22px;right:24px;width:56px;height:56px">
-        <div class="mono tc-green" style="font-size:14.5px;font-weight:700;letter-spacing:1.8px">MANUAL TÉCNICO DIGITAL KWC</div>
-        <h3 class="fh" style="font-size:34px;font-weight:700;margin-top:6px">O jeito que funciona</h3>
-        <div class="crow"><img src="assets/icons/check-green.png" alt=""><div><div class="clabel tc-green">ACESSO</div><div class="ctext">QR Code no equipamento: abre no celular na hora.</div></div></div>
-        <div class="crow"><img src="assets/icons/check-green.png" alt=""><div><div class="clabel tc-green">ATUALIZAÇÃO</div><div class="ctext">Publicou uma vez: todos veem a versão atual.</div></div></div>
-        <div class="crow"><img src="assets/icons/check-green.png" alt=""><div><div class="clabel tc-green">PEÇAS</div><div class="ctext">Botão de cotação abre o WhatsApp com a mensagem pronta.</div></div></div>
-        <div class="crow"><img src="assets/icons/check-green.png" alt=""><div><div class="clabel tc-green">DIAGNÓSTICO</div><div class="ctext">Busca por sintoma: causas, verificação e correção.</div></div></div>
-        <div class="crow"><img src="assets/icons/check-green.png" alt=""><div><div class="clabel tc-green">SEGURANÇA</div><div class="ctext">Procedimentos de segurança na tela de quem opera.</div></div></div>
-        <div class="crow"><img src="assets/icons/check-green.png" alt=""><div><div class="clabel tc-green">APRESENTAÇÃO</div><div class="ctext">Sua identidade, seus números e suas peças.</div></div></div>
+<section class="slide" id="s11" data-title="Comparativo">
+  <div class="wrap">
+    <div class="eyebrow">10 · Comparativo</div>
+    <h1 class="title">Do PDF esquecido ao manual que trabalha por você</h1>
+    <div class="content">
+      <div class="grid-compare stagger">
+        <div class="kcard k-steel cmp cmp-old">
+          <div class="cmp-eyebrow">MANUAL EM PDF OU PAPEL</div>
+          <h3>O jeito antigo</h3>
+          <div class="crow"><img src="assets/icons/times-muted.png" alt=""><div><div class="clabel">ACESSO</div><div class="ctext">Arquivo em e-mail, pasta compartilhada ou cópia impressa.</div></div></div>
+          <div class="crow"><img src="assets/icons/times-muted.png" alt=""><div><div class="clabel">ATUALIZAÇÃO</div><div class="ctext">Alterou? Reimprime e redistribui para todo mundo.</div></div></div>
+          <div class="crow"><img src="assets/icons/times-muted.png" alt=""><div><div class="clabel">PEÇAS</div><div class="ctext">Procura o código no PDF e monta o pedido por e-mail.</div></div></div>
+          <div class="crow"><img src="assets/icons/times-muted.png" alt=""><div><div class="clabel">DIAGNÓSTICO</div><div class="ctext">Folheia páginas até achar o sintoma parecido.</div></div></div>
+          <div class="crow"><img src="assets/icons/times-muted.png" alt=""><div><div class="clabel">SEGURANÇA</div><div class="ctext">NR-12 e LOTO longe de quem opera a máquina.</div></div></div>
+          <div class="crow"><img src="assets/icons/times-muted.png" alt=""><div><div class="clabel">APRESENTAÇÃO</div><div class="ctext">Documento genérico, sem a cara da sua empresa.</div></div></div>
+        </div>
+        <div class="kcard k-greenfull cmp cmp-new">
+          <img class="cmp-qr" src="assets/icons/qr-green.png" alt="">
+          <div class="cmp-eyebrow">MANUAL TÉCNICO DIGITAL KWC</div>
+          <h3>O jeito que funciona</h3>
+          <div class="crow"><img src="assets/icons/check-green.png" alt=""><div><div class="clabel">ACESSO</div><div class="ctext">QR Code no equipamento: abre no celular na hora.</div></div></div>
+          <div class="crow"><img src="assets/icons/check-green.png" alt=""><div><div class="clabel">ATUALIZAÇÃO</div><div class="ctext">Publicou uma vez: todos veem a versão atual.</div></div></div>
+          <div class="crow"><img src="assets/icons/check-green.png" alt=""><div><div class="clabel">PEÇAS</div><div class="ctext">Botão de cotação abre o WhatsApp com a mensagem pronta.</div></div></div>
+          <div class="crow"><img src="assets/icons/check-green.png" alt=""><div><div class="clabel">DIAGNÓSTICO</div><div class="ctext">Busca por sintoma: causas, verificação e correção.</div></div></div>
+          <div class="crow"><img src="assets/icons/check-green.png" alt=""><div><div class="clabel">SEGURANÇA</div><div class="ctext">Procedimentos de segurança na tela de quem opera.</div></div></div>
+          <div class="crow"><img src="assets/icons/check-green.png" alt=""><div><div class="clabel">APRESENTAÇÃO</div><div class="ctext">Sua identidade, seus números e suas peças.</div></div></div>
+        </div>
       </div>
     </div>
   </div>
@@ -611,195 +1172,518 @@ h1.title{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:49px;li
 </section>
 
 <!-- 12 · COMO FUNCIONA -->
-<section class="slide">
-  <div class="eyebrow">11 · Como funciona</div>
-  <h1 class="title">Do levantamento ao QR Code no equipamento</h1>
-  <div class="content">
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:20px">
-      <div class="kcard k-green proc">
-        <div class="pnum tc-green">01</div>
-        <h3>Briefing</h3>
-        <p>Entendemos o equipamento, o público que vai usar e o que precisa ficar claro.</p>
-        <div class="chip tc-green">Escopo definido</div>
+<section class="slide" id="s12" data-title="Como funciona">
+  <div class="wrap">
+    <div class="eyebrow">11 · Como funciona</div>
+    <h1 class="title">Do levantamento ao QR Code no equipamento</h1>
+    <div class="content">
+      <div class="grid-proc stagger">
+        <div class="kcard k-green proc">
+          <div class="pnum tc-green">01</div>
+          <h3>Briefing</h3>
+          <p>Entendemos o equipamento, o público que vai usar e o que precisa ficar claro.</p>
+          <div class="chip tc-green">Escopo definido</div>
+        </div>
+        <div class="kcard k-cyan proc">
+          <div class="pnum tc-cyan">02</div>
+          <h3>Levantamento</h3>
+          <p>Reunimos BOM, desenhos, propostas, fotos e o conhecimento da sua engenharia.</p>
+          <div class="chip tc-cyan">Dados reunidos</div>
+        </div>
+        <div class="kcard k-blue proc">
+          <div class="pnum c-blue">03</div>
+          <h3>Redação técnica</h3>
+          <p>Organizamos operação, manutenção, lubrificação, falhas e segurança em linguagem direta.</p>
+          <div class="chip c-blue">Conteúdo aprovado</div>
+        </div>
+        <div class="kcard k-purple proc">
+          <div class="pnum c-purple">04</div>
+          <h3>Desenvolvimento</h3>
+          <p>Site responsivo com busca, QR Code, links de cotação e vista 3D quando faz sentido.</p>
+          <div class="chip c-purple">Manual publicado</div>
+        </div>
+        <div class="kcard k-amber proc">
+          <div class="pnum tc-amber">05</div>
+          <h3>Entrega</h3>
+          <p>Link publicado, QR Code gerado e orientação para aplicar no equipamento.</p>
+          <div class="chip tc-amber">QR Code aplicado</div>
+        </div>
       </div>
-      <div class="kcard k-cyan proc">
-        <div class="pnum tc-cyan">02</div>
-        <h3>Levantamento</h3>
-        <p>Reunimos BOM, desenhos, propostas, fotos e o conhecimento da sua engenharia.</p>
-        <div class="chip tc-cyan">Dados reunidos</div>
+      <div class="kcard k-greenfull strip reveal">
+        <div class="ic bg-green"><img src="assets/icons/clock-ink.png" alt=""></div>
+        <p>Escopo e prazo sob medida: o manual acompanha a complexidade do equipamento. Novos modelos podem ser incorporados depois.</p>
       </div>
-      <div class="kcard k-blue proc">
-        <div class="pnum" style="color:#4D9FFF">03</div>
-        <h3>Redação técnica</h3>
-        <p>Organizamos operação, manutenção, lubrificação, falhas e segurança em linguagem direta.</p>
-        <div class="chip" style="color:#4D9FFF">Conteúdo aprovado</div>
-      </div>
-      <div class="kcard k-purple proc">
-        <div class="pnum" style="color:#A78BFA">04</div>
-        <h3>Desenvolvimento</h3>
-        <p>Site responsivo com busca, QR Code, links de cotação e vista 3D quando faz sentido.</p>
-        <div class="chip" style="color:#A78BFA">Manual publicado</div>
-      </div>
-      <div class="kcard k-amber proc">
-        <div class="pnum tc-amber">05</div>
-        <h3>Entrega</h3>
-        <p>Link publicado, QR Code gerado e orientação para aplicar no equipamento.</p>
-        <div class="chip tc-amber">QR Code aplicado</div>
-      </div>
-    </div>
-    <div class="kcard k-greenfull" style="height:98px;margin-top:24px;display:flex;align-items:center;gap:20px;padding:0 26px">
-      <div class="ic bg-green"><img src="assets/icons/clock-ink.png" alt=""></div>
-      <div style="font-size:21px">Escopo e prazo sob medida: o manual acompanha a complexidade do equipamento. Novos modelos podem ser incorporados depois.</div>
     </div>
   </div>
   <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">12</span></div>
 </section>
 
 <!-- 13 · PARA QUEM É -->
-<section class="slide">
-  <div class="eyebrow">12 · Para quem é</div>
-  <h1 class="title">Feito para quem fabrica, mantém e opera</h1>
-  <div class="content">
-    <div class="aud-grid">
-      <div class="kcard k-green aud">
-        <div class="ic bg-green"><img src="assets/icons/industry-ink.png" alt=""></div>
-        <h3>Fabricantes de máquinas</h3>
-        <p>Diferencial de venda, pós-venda organizado e QR Code no próprio equipamento.</p>
+<section class="slide" id="s13" data-title="Para quem é">
+  <div class="wrap">
+    <div class="eyebrow">12 · Para quem é</div>
+    <h1 class="title">Feito para quem fabrica, mantém e opera</h1>
+    <div class="content">
+      <div class="grid-aud stagger">
+        <div class="kcard k-green aud tilt">
+          <div class="ic bg-green"><img src="assets/icons/industry-ink.png" alt=""></div>
+          <h3>Fabricantes de máquinas</h3>
+          <p>Diferencial de venda, pós-venda organizado e QR Code no próprio equipamento.</p>
+        </div>
+        <div class="kcard k-cyan aud tilt">
+          <div class="ic bg-cyan"><img src="assets/icons/cogs-ink.png" alt=""></div>
+          <h3>Engenharias e integradores</h3>
+          <p>Documentação profissional dos projetos entregues, com a identidade de cada cliente.</p>
+        </div>
+        <div class="kcard k-purple aud tilt">
+          <div class="ic bg-purple"><img src="assets/icons/wrench-ink.png" alt=""></div>
+          <h3>Indústrias e manutenção</h3>
+          <p>Padrão único de manutenção, lubrificação e diagnóstico para o time interno.</p>
+        </div>
+        <div class="kcard k-amber aud tilt">
+          <div class="ic bg-amber"><img src="assets/icons/truck-ink.png" alt=""></div>
+          <h3>Assistências e revendas</h3>
+          <p>Catálogo de peças e procedimentos acessíveis na hora do atendimento.</p>
+        </div>
       </div>
-      <div class="kcard k-cyan aud">
-        <div class="ic bg-cyan"><img src="assets/icons/cogs-ink.png" alt=""></div>
-        <h3>Engenharias e integradores</h3>
-        <p>Documentação profissional dos projetos entregues, com a identidade de cada cliente.</p>
+      <div class="kcard k-greenfull stats reveal">
+        <div class="stat"><b><span class="cnt" data-count="0">0</span></b><span class="lbl">aplicativos para instalar</span></div>
+        <div class="stat"><b><span class="cnt" data-count="24">24</span> h</b><span class="lbl">disponível em qualquer turno</span></div>
+        <div class="stat"><b><span class="cnt" data-count="1">1</span> toque</b><span class="lbl">para cotar uma peça</span></div>
+        <div class="stat"><b><span class="cnt" data-count="100">100</span>%</b><span class="lbl">no celular, tablet e computador</span></div>
       </div>
-      <div class="kcard k-purple aud">
-        <div class="ic bg-purple"><img src="assets/icons/wrench-ink.png" alt=""></div>
-        <h3>Indústrias e manutenção</h3>
-        <p>Padrão único de manutenção, lubrificação e diagnóstico para o time interno.</p>
-      </div>
-      <div class="kcard k-amber aud">
-        <div class="ic bg-amber"><img src="assets/icons/truck-ink.png" alt=""></div>
-        <h3>Assistências e revendas</h3>
-        <p>Catálogo de peças e procedimentos acessíveis na hora do atendimento.</p>
-      </div>
-    </div>
-    <div class="kcard k-greenfull stats" style="margin-top:26px">
-      <div class="stat"><b>0</b><span>aplicativos para instalar</span></div>
-      <div class="stat"><b>24 h</b><span>disponível em qualquer turno</span></div>
-      <div class="stat"><b>1 toque</b><span>para cotar uma peça</span></div>
-      <div class="stat"><b>100%</b><span>no celular, tablet e computador</span></div>
     </div>
   </div>
   <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">13</span></div>
 </section>
 
 <!-- 14 · CTA -->
-<section class="slide dark">
-  <div class="eyebrow">13 · Vamos começar?</div>
-  <h1 class="title">Seu equipamento merece um manual assim</h1>
-  <div class="content">
-    <div style="display:flex;gap:36px;flex:1">
-      <div style="flex:1;display:flex;flex-direction:column;min-width:0">
-        <p class="muted" style="font-size:22px;line-height:1.45;max-width:840px">Envie os dados do equipamento e receba uma proposta sob medida. Desenvolvemos o manual, publicamos e entregamos o QR Code pronto para aplicar na máquina.</p>
-        <div style="margin-top:24px">
-          <div class="contact">
-            <div class="ic bg-green"><img src="assets/icons/whats-ink.png" alt=""></div>
-            <div><div class="lab">WHATSAPP COMERCIAL</div><a href="https://wa.me/5547997485816" target="_blank" rel="noopener">(47) 99748-5816</a></div>
+<section class="slide dark" id="s14" data-title="Vamos começar?">
+  <div class="wrap">
+    <div class="eyebrow">13 · Vamos começar?</div>
+    <h1 class="title">Seu equipamento merece um manual assim</h1>
+    <div class="content">
+      <div class="split">
+        <div class="cta-left">
+          <p class="cta-lead">Envie os dados do equipamento e receba uma proposta sob medida. Desenvolvemos o manual, publicamos e entregamos o QR Code pronto para aplicar na máquina.</p>
+          <div class="contacts">
+            <div class="contact">
+              <div class="ic bg-green"><img src="assets/icons/whats-ink.png" alt=""></div>
+              <div class="cbody">
+                <div class="labrow"><span class="lab">WHATSAPP COMERCIAL</span></div>
+                <a href="https://wa.me/5547997485816" target="_blank" rel="noopener">(47) 99748-5816</a>
+              </div>
+            </div>
+            <div class="contact">
+              <div class="ic bg-cyan"><img src="assets/icons/mail-ink.png" alt=""></div>
+              <div class="cbody">
+                <div class="labrow"><span class="lab">E-MAIL</span><button type="button" class="copy-btn" data-copy="contato@kwcindustrial.com.br">Copiar</button></div>
+                <a href="mailto:contato@kwcindustrial.com.br">contato@kwcindustrial.com.br</a>
+              </div>
+            </div>
+            <div class="contact">
+              <div class="ic bg-amber"><img src="assets/icons/globe-ink.png" alt=""></div>
+              <div class="cbody">
+                <div class="labrow"><span class="lab">SITE</span></div>
+                <a href="https://kwcindustrial.tech" target="_blank" rel="noopener">kwcindustrial.tech</a>
+              </div>
+            </div>
           </div>
-          <div class="contact">
-            <div class="ic bg-cyan"><img src="assets/icons/mail-ink.png" alt=""></div>
-            <div><div class="lab">E-MAIL</div><a href="mailto:contato@kwcindustrial.com.br">contato@kwcindustrial.com.br</a></div>
+          <div class="cta-btns">
+            <a class="btn btn-primary" href="https://wa.me/5547997485816?text=Ol%C3%A1%2C%20gostaria%20de%20uma%20proposta%20para%20um%20Manual%20T%C3%A9cnico%20Digital%20para%20meu%20equipamento." target="_blank" rel="noopener">Solicitar proposta</a>
+            <a class="btn btn-ghost" href="https://kwcindustrialtech.github.io/manual-50-1002-esteira-arrastadora/" target="_blank" rel="noopener">Ver manual exemplo</a>
           </div>
-          <div class="contact">
-            <div class="ic bg-amber"><img src="assets/icons/globe-ink.png" alt=""></div>
-            <div><div class="lab">SITE</div><a href="https://kwcindustrial.tech" target="_blank" rel="noopener">kwcindustrial.tech</a></div>
-          </div>
+          <p class="cta-pos">Especialista em manutenção e desenvolvimento de projetos mecânicos com tecnologia de IA.</p>
+          <img class="cta-logo" src="assets/kwc-logo.png" alt="KWC Industrial TECH">
         </div>
-        <div style="display:flex;gap:18px;margin-top:16px">
-          <a class="btn btn-primary" href="https://wa.me/5547997485816?text=Ol%C3%A1%2C%20gostaria%20de%20uma%20proposta%20para%20um%20Manual%20T%C3%A9cnico%20Digital%20para%20meu%20equipamento." target="_blank" rel="noopener">Solicitar proposta</a>
-          <a class="btn btn-ghost" href="https://kwcindustrialtech.github.io/manual-50-1002-esteira-arrastadora/" target="_blank" rel="noopener">Ver manual exemplo</a>
+        <div class="kcard k-greenfull qr-card reveal">
+          <img src="assets/qr-oficial-50.1002.png" alt="Placa real do manual 50.1002">
+          <div class="cap">Placa real do manual 50.1002 · Hunter Engenharia</div>
         </div>
-        <p class="muted" style="font-size:19px;line-height:1.4;margin-top:26px">Especialista em manutenção e desenvolvimento de projetos mecânicos com tecnologia de IA.</p>
-        <img src="assets/kwc-logo.png" alt="KWC Industrial TECH" style="height:72px;width:auto;align-self:flex-start;margin-top:22px">
-      </div>
-      <div class="kcard k-greenfull" style="width:520px;flex:none;padding:16px 14px 12px;display:flex;flex-direction:column;align-items:center">
-        <img src="assets/qr-oficial-50.1002.png" alt="Placa real do manual 50.1002" style="height:532px;width:auto;max-width:100%;box-shadow:0 18px 40px rgba(0,0,0,.5);border-radius:4px">
-        <div class="muted" style="font-size:15px;margin-top:12px;text-align:center">Placa real do manual 50.1002 · Hunter Engenharia</div>
       </div>
     </div>
   </div>
   <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">14</span></div>
 </section>
 
-</div>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Sumário" aria-hidden="true">
+  <div class="menu-head">
+    <span class="mh-t">Sumário</span>
+    <button type="button" class="menu-close" id="menuClose" aria-label="Fechar sumário">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="menu-list" id="menuList" aria-label="Seções"></nav>
+  <div class="menu-brand"><span>KWC Industrial TECH</span><span>Manuais Técnicos Digitais</span></div>
 </div>
 
-<div class="nav" aria-label="Navegação da apresentação">
-  <button id="prev" title="Anterior (←)" aria-label="Slide anterior">‹</button>
-  <span class="count" id="count">01 / 14</span>
-  <button id="next" title="Próximo (→)" aria-label="Próximo slide">›</button>
-  <button id="fs" title="Tela cheia (F)" aria-label="Tela cheia">⛶</button>
-</div>
-<div class="hint" id="hint">Use ← → para navegar · F para tela cheia</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
+  var root = document.documentElement;
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var total = slides.length;
   var cur = 0;
-  var deck = document.getElementById('deck');
-  var count = document.getElementById('count');
-  var bar = document.getElementById('bar');
-  var hint = document.getElementById('hint');
   var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  var bar = document.getElementById('bar');
+  var bnCount = document.getElementById('bnCount');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var dots = document.getElementById('dots');
+  var menu = document.getElementById('menu');
+  var menuList = document.getElementById('menuList');
+  var menuBtn = document.getElementById('menuBtn');
+  var menuBtnM = document.getElementById('menuBtnM');
+  var menuClose = document.getElementById('menuClose');
+  var hint = document.getElementById('hint');
+  var toast = document.getElementById('toast');
+  var desktop = window.matchMedia('(min-width:1000px) and (min-height:600px)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var toastT = null;
+  var lastFocus = null;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+
+  function fitPx(){
+    if(!desktop.matches){ root.style.removeProperty('--px'); return; }
+    var k = Math.min(root.clientWidth / 1600, window.innerHeight / 900);
+    root.style.setProperty('--px', k + 'px');
+  }
+  window.addEventListener('resize', fitPx);
+  window.addEventListener('orientationchange', fitPx);
+
+  var dotsEls = [], menuEls = [];
+  slides.forEach(function(s, i){
+    if(!s.id) s.id = 's' + (i + 1);
+    var t = s.getAttribute('data-title') || ('Seção ' + (i + 1));
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'dot';
+    d.setAttribute('aria-label', 'Ir para ' + t);
+    var ds = document.createElement('span');
+    ds.textContent = pad(i + 1) + ' · ' + t;
+    d.appendChild(ds);
+    d.addEventListener('click', function(){ jumpTo(i, true); });
+    dots.appendChild(d);
+    dotsEls.push(d);
+    var m = document.createElement('button');
+    m.type = 'button';
+    m.className = 'menu-item';
+    var mb = document.createElement('b');
+    mb.textContent = pad(i + 1);
+    var ms = document.createElement('span');
+    ms.textContent = t;
+    m.appendChild(mb);
+    m.appendChild(ms);
+    m.addEventListener('click', function(){ closeMenu(false); jumpTo(i, true); });
+    menuList.appendChild(m);
+    menuEls.push(m);
+  });
+
   function readHash(){
-    var m = /^#(\d+)$/.exec(location.hash || '');
-    if (m) { var n = parseInt(m[1], 10); if (n >= 1 && n <= total) return n - 1; }
+    var m = /^#s?(\d+)$/.exec(location.hash || '');
+    if(m){ var n = parseInt(m[1], 10); if(n >= 1 && n <= total) return n - 1; }
     return 0;
   }
-  function show(i, push){
+
+  function setCurrent(i, push){
     cur = Math.max(0, Math.min(total - 1, i));
     slides.forEach(function(s, k){ s.classList.toggle('active', k === cur); });
-    count.textContent = pad(cur + 1) + ' / ' + pad(total);
     bar.style.width = (((cur + 1) / total) * 100) + '%';
-    if (push) { try { history.replaceState(null, '', '#' + (cur + 1)); } catch(e){ location.hash = '#' + (cur + 1); } }
-    if (cur > 0) hint.classList.add('off');
+    bnCount.innerHTML = '<b>' + pad(cur + 1) + '</b> / ' + pad(total);
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === total - 1;
+    dotsEls.forEach(function(d, k){
+      d.classList.toggle('cur', k === cur);
+      if(k === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+    menuEls.forEach(function(m, k){ m.classList.toggle('cur', k === cur); });
+    if(push){ try { history.replaceState(null, '', '#s' + (cur + 1)); } catch(e){} }
+    if(cur > 0) hint.classList.add('off');
   }
-  function next(){ show(cur + 1, true); }
-  function prev(){ show(cur - 1, true); }
-  function fit(){
-    var k = Math.min(window.innerWidth / 1600, window.innerHeight / 900) * 0.95;
-    deck.style.transform = 'scale(' + k + ')';
+
+  function jumpTo(i, smooth){
+    i = Math.max(0, Math.min(total - 1, i));
+    var beh = (smooth && !reduce.matches) ? 'smooth' : 'instant';
+    try { slides[i].scrollIntoView({ behavior: beh, block: 'start' }); }
+    catch(e){ slides[i].scrollIntoView(); }
   }
-  window.addEventListener('resize', fit);
-  fit();
-  cur = readHash();
-  show(cur, false);
-  window.addEventListener('hashchange', function(){ show(readHash(), false); });
-  document.getElementById('next').addEventListener('click', next);
-  document.getElementById('prev').addEventListener('click', prev);
-  document.getElementById('fs').addEventListener('click', toggleFs);
-  function toggleFs(){
-    if (document.fullscreenElement) { document.exitFullscreen(); }
-    else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
+  function next(){ jumpTo(cur + 1, true); }
+  function prev(){ jumpTo(cur - 1, true); }
+
+  var ready = false;
+  function nearestIndex(){
+    var mid = window.innerHeight * 0.5;
+    var best = 0;
+    for(var i = 0; i < slides.length; i++){
+      var r = slides[i].getBoundingClientRect();
+      if(r.top <= mid && r.bottom >= mid){ best = i; break; }
+    }
+    return best;
   }
-  window.addEventListener('keydown', function(e){
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); prev(); }
-    else if (e.key === 'Home') { e.preventDefault(); show(0, true); }
-    else if (e.key === 'End') { e.preventDefault(); show(total - 1, true); }
-    else if (e.key === 'f' || e.key === 'F') { toggleFs(); }
+  if('IntersectionObserver' in window){
+    var spy = new IntersectionObserver(function(entries){
+      if(!ready) return;
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var idx = slides.indexOf(e.target);
+          if(idx >= 0 && idx !== cur) setCurrent(idx, true);
+        }
+      });
+    }, { rootMargin: '-48% 0px -48% 0px', threshold: 0 });
+    slides.forEach(function(s){ spy.observe(s); });
+  }
+
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  Array.prototype.slice.call(document.querySelectorAll('.stagger')).forEach(function(g){
+    Array.prototype.slice.call(g.children).forEach(function(ch, i){
+      if(revealEls.indexOf(ch) < 0) revealEls.push(ch);
+      ch.classList.add('reveal');
+      ch.style.setProperty('--d', (i * 70) + 'ms');
+    });
   });
+  if('IntersectionObserver' in window && !reduce.matches){
+    var rio = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    revealEls.forEach(function(el){ rio.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs'), function(group){
+    var tabs = Array.prototype.slice.call(group.querySelectorAll('.tab'));
+    var mock = group.closest ? (group.closest('.content') || group.parentNode) : group.parentNode;
+    tabs.forEach(function(tab){
+      tab.addEventListener('click', function(){
+        var key = tab.getAttribute('data-tab');
+        tabs.forEach(function(t){
+          var on = t === tab;
+          t.classList.toggle('on', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        Array.prototype.forEach.call(mock.querySelectorAll('.panel'), function(p){
+          p.classList.toggle('on', p.getAttribute('data-panel') === key);
+        });
+      });
+    });
+  });
+
+  var fcImg = document.getElementById('fcImg');
+  var vbtns = Array.prototype.slice.call(document.querySelectorAll('.vbtn'));
+  function setView(v){
+    if(fcImg){
+      if(v === 'rot'){ fcImg.style.setProperty('--ry', '-18deg'); fcImg.style.setProperty('--rx', '6deg'); fcImg.style.setProperty('--sc', '1'); }
+      else if(v === 'zoom'){ fcImg.style.setProperty('--ry', '0deg'); fcImg.style.setProperty('--rx', '0deg'); fcImg.style.setProperty('--sc', '1.28'); }
+      else { fcImg.style.setProperty('--ry', '0deg'); fcImg.style.setProperty('--rx', '0deg'); fcImg.style.setProperty('--sc', '1'); }
+    }
+    vbtns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-view') === v); });
+  }
+  vbtns.forEach(function(b){
+    b.addEventListener('click', function(){ setView(b.getAttribute('data-view')); });
+  });
+
+  var counters = Array.prototype.slice.call(document.querySelectorAll('.cnt'));
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute('data-count')) || 0;
+    if(target === 0 || reduce.matches){ el.textContent = String(target); return; }
+    var t0 = null;
+    function step(ts){
+      if(t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 1300);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(target * e));
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window && counters.length){
+    var cio = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ animateCount(e.target); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function(c){ cio.observe(c); });
+  }
+
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce.matches){
+    Array.prototype.slice.call(document.querySelectorAll('.tilt')).forEach(function(card){
+      card.addEventListener('pointermove', function(ev){
+        if(ev.pointerType && ev.pointerType !== 'mouse') return;
+        var r = card.getBoundingClientRect();
+        var px = (ev.clientX - r.left) / r.width - 0.5;
+        var py = (ev.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty('--try', (px * 6).toFixed(2) + 'deg');
+        card.style.setProperty('--trx', (-py * 6).toFixed(2) + 'deg');
+      });
+      card.addEventListener('pointerleave', function(){
+        card.style.removeProperty('--try');
+        card.style.removeProperty('--trx');
+      });
+    });
+  }
+
+  function share(){
+    var url = location.href.split('#')[0];
+    var data = { title: document.title, text: 'Manuais Técnicos Digitais com QR Code — KWC Industrial TECH', url: url };
+    function copyLink(){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){ showToast('Link copiado para compartilhar'); }, function(){ showToast(url); });
+      } else { showToast(url); }
+    }
+    if(navigator.share){
+      navigator.share(data).catch(function(err){
+        if(err && err.name === 'AbortError') return;
+        copyLink();
+      });
+    } else copyLink();
+  }
+  function toggleFs(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(root.requestFullscreen){ root.requestFullscreen().catch(function(){}); }
+  }
+  var shareTop = document.getElementById('shareBtnTop');
+  var shareM = document.getElementById('shareBtnM');
+  var fsBtn = document.getElementById('fsBtn');
+  if(shareTop) shareTop.addEventListener('click', share);
+  if(shareM) shareM.addEventListener('click', share);
+  if(fsBtn) fsBtn.addEventListener('click', toggleFs);
+
+  function openMenu(){
+    lastFocus = document.activeElement;
+    menu.classList.add('open');
+    menu.setAttribute('aria-hidden', 'false');
+    root.style.overflow = 'hidden';
+    hint.classList.add('off');
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        if(menuClose && menu.classList.contains('open')) menuClose.focus();
+      });
+    });
+  }
+  function closeMenu(refocus){
+    menu.classList.remove('open');
+    menu.setAttribute('aria-hidden', 'true');
+    root.style.removeProperty('overflow');
+    if(refocus !== false && lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  if(menuBtn) menuBtn.addEventListener('click', openMenu);
+  if(menuBtnM) menuBtnM.addEventListener('click', openMenu);
+  if(menuClose) menuClose.addEventListener('click', function(){ closeMenu(true); });
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-copy]')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var val = btn.getAttribute('data-copy');
+      function done(){
+        var old = btn.textContent;
+        btn.textContent = 'Copiado';
+        btn.classList.add('ok');
+        showToast('Copiado: ' + val);
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('ok'); }, 1600);
+      }
+      function fallback(v){
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = v;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        } catch(e){ showToast(v); }
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(val).then(done, function(){ fallback(val); });
+      } else { fallback(val); }
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-go]')).forEach(function(el){
+    el.addEventListener('click', function(){
+      var t = document.getElementById(el.getAttribute('data-go'));
+      if(t){ jumpTo(slides.indexOf(t), true); }
+    });
+  });
+
+  if(prevBtn) prevBtn.addEventListener('click', prev);
+  if(nextBtn) nextBtn.addEventListener('click', next);
+
+  function setHint(){
+    hint.textContent = desktop.matches ? 'Role ou use as setas para navegar · M abre o sumário' : 'Deslize para explorar · ☰ sumário';
+  }
+  setHint();
+  if(desktop.addEventListener) desktop.addEventListener('change', function(){ setHint(); fitPx(); });
+  setTimeout(function(){ hint.classList.add('off'); }, 6500);
+  window.addEventListener('scroll', function(){ if(cur > 0) hint.classList.add('off'); }, { passive: true });
+
+  window.addEventListener('keydown', function(e){
+    if(e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    var t = e.target;
+    if(k === 'Escape'){ if(menu.classList.contains('open')){ e.preventDefault(); closeMenu(true); } return; }
+    if(k === 'm' || k === 'M'){ e.preventDefault(); if(menu.classList.contains('open')) closeMenu(true); else openMenu(); return; }
+    if(k === 's' || k === 'S'){ e.preventDefault(); share(); return; }
+    if(k === 'f' || k === 'F'){ e.preventDefault(); toggleFs(); return; }
+    if(menu.classList.contains('open')) return;
+    if(t && t.closest && t.closest('.tabs, .menu, input, textarea, select')) return;
+    if(k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !(t && t.closest && t.closest('button, a')))){
+      e.preventDefault(); next();
+    } else if(k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp'){
+      e.preventDefault(); prev();
+    } else if(k === 'Home'){
+      e.preventDefault(); jumpTo(0, true);
+    } else if(k === 'End'){
+      e.preventDefault(); jumpTo(total - 1, true);
+    }
+  });
+
   var tx = null, ty = null;
-  window.addEventListener('touchstart', function(e){ if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
+  window.addEventListener('touchstart', function(e){
+    if(e.touches.length !== 1){ tx = null; return; }
+    var t = e.target;
+    if(t && t.closest && t.closest('.tabs, .vctrl, .phone, .menu, .topbar, .bottomnav, .fab')){ tx = null; return; }
+    tx = e.touches[0].clientX;
+    ty = e.touches[0].clientY;
+  }, { passive: true });
   window.addEventListener('touchend', function(e){
-    if (tx === null) return;
+    if(tx === null) return;
     var dx = e.changedTouches[0].clientX - tx;
     var dy = e.changedTouches[0].clientY - ty;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) next(); else prev(); }
     tx = null; ty = null;
+    if(Math.abs(dx) > 64 && Math.abs(dx) > 1.8 * Math.abs(dy)){
+      if(dx < 0) next(); else prev();
+    }
   }, { passive: true });
-  setTimeout(function(){ hint.classList.add('off'); }, 6000);
+
+  window.addEventListener('hashchange', function(){
+    var i = readHash();
+    if(i !== cur) jumpTo(i, false);
+  });
+
+  fitPx();
+  var start = readHash();
+  setCurrent(start, false);
+  if(start > 0) jumpTo(start, false);
+  function settle(){
+    var at = start > 0 ? start : nearestIndex();
+    if(start > 0 && nearestIndex() !== start) jumpTo(start, false);
+    setCurrent(at, false);
+    ready = true;
+  }
+  requestAnimationFrame(function(){ requestAnimationFrame(settle); });
+  window.addEventListener('load', function(){
+    if(start > 0 && nearestIndex() !== start) jumpTo(start, false);
+  });
 })();
 </script>
 </body>
