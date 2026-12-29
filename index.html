@@ -256,7 +256,34 @@ img{max-width:100%;user-select:none;-webkit-user-drag:none}
 .case-link{color:var(--green);font-weight:700;font-size:15.5px;text-decoration:underline;text-underline-offset:3px;margin-top:10px;display:inline-block}
 .case-link::after{content:'';position:absolute;inset:0;border-radius:14px}
 
-/* 11 compare */
+/* 11 demo & proof */
+#s11 .split{gap:22px}
+.demo-left{display:flex;flex-direction:column;min-width:0}
+.demo-lead{font-size:15.5px;line-height:1.5;color:var(--txt2)}
+.demo-list{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.demo-item{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 12px;text-decoration:none;overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease}
+.demo-item:hover{border-color:#4a4a4a;box-shadow:0 18px 34px rgba(0,0,0,.4)}
+.demo-thumb{width:92px;height:66px;border-radius:6px;object-fit:cover;flex:none;display:block}
+.demo-txt{min-width:0;flex:1;display:flex;flex-direction:column}
+.demo-co{display:block;font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:1.3px}
+.demo-name{display:block;font-family:var(--fh);font-weight:700;font-size:16.5px;line-height:1.18;margin-top:3px;color:var(--txt)}
+.demo-meta{display:block;font-size:12.5px;color:var(--txt2);margin-top:3px;line-height:1.35}
+.demo-open{flex:none;display:inline-flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--fm);font-size:9.5px;font-weight:700;letter-spacing:1px;color:var(--green);white-space:nowrap}
+.demo-open img{width:18px;height:18px;display:block}
+.demo-note{font-size:13px;color:var(--txt2);line-height:1.45;margin-top:12px}
+.demo-note b{color:var(--txt)}
+.demo-side{padding:20px 18px;display:flex;flex-direction:column;background:#0F1A12;border-color:#1F4A2C}
+.demo-side h3{font-family:var(--fh);font-weight:700;font-size:23px;line-height:1.14;margin-top:8px}
+.proof-list{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.proof{display:flex;align-items:flex-start;gap:11px}
+.proof img{width:20px;height:20px;flex:none;display:block;margin-top:2px}
+.proof b{display:block;font-family:var(--fh);font-size:16.5px;line-height:1.2;color:var(--txt)}
+.proof span{display:block;font-size:13.5px;color:var(--txt2);line-height:1.4;margin-top:2px}
+.demo-cta p{font-size:14px;line-height:1.45;color:var(--txt2);margin-top:20px}
+.demo-side .btn{margin-top:12px;width:100%;min-height:52px;font-size:14.5px}
+.quote-src{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:1px;color:var(--mut);margin-top:8px}
+
+/* 12 compare */
 .grid-compare{display:grid;grid-template-columns:1fr;gap:16px}
 .cmp{padding:20px 18px;display:flex;flex-direction:column}
 .cmp-old{background:#101010;border-color:#262626}
@@ -295,8 +322,8 @@ img{max-width:100%;user-select:none;-webkit-user-drag:none}
 .stat b{font-family:var(--fh);font-weight:700;font-size:34px;color:var(--green);line-height:1.1;display:block;white-space:nowrap}
 .stat .lbl{font-size:13.5px;color:var(--txt2);display:block;margin-top:4px;line-height:1.35}
 
-/* 14 cta */
-#s14 .split{gap:24px}
+/* 15 cta */
+#s15 .split{gap:24px}
 .cta-lead{font-size:16px;line-height:1.55;color:var(--txt2)}
 .contacts{margin-top:18px;display:flex;flex-direction:column;gap:14px}
 .contact{display:flex;align-items:flex-start;gap:12px}
@@ -538,6 +565,30 @@ img{max-width:100%;user-select:none;-webkit-user-drag:none}
   .case-meta{font-size:calc(var(--px)*13.5);padding-top:calc(var(--px)*14)}
   .case-link{font-size:calc(var(--px)*18);margin-top:calc(var(--px)*12);text-underline-offset:calc(var(--px)*3)}
 
+  /* demo & proof */
+  #s11 .split{gap:calc(var(--px)*36)}
+  .demo-left{flex:1}
+  .demo-lead{font-size:calc(var(--px)*21);line-height:1.46;max-width:calc(var(--px)*800)}
+  .demo-list{gap:calc(var(--px)*18);margin-top:calc(var(--px)*28)}
+  .demo-item{gap:calc(var(--px)*20);padding:calc(var(--px)*16) calc(var(--px)*24) calc(var(--px)*16) calc(var(--px)*16)}
+  .demo-thumb{width:calc(var(--px)*150);height:calc(var(--px)*104);border-radius:calc(var(--px)*8)}
+  .demo-co{font-size:calc(var(--px)*12.5);letter-spacing:calc(var(--px)*1.6)}
+  .demo-name{font-size:calc(var(--px)*24);margin-top:calc(var(--px)*4)}
+  .demo-meta{font-size:calc(var(--px)*15.5);margin-top:calc(var(--px)*4)}
+  .demo-open{font-size:calc(var(--px)*12);letter-spacing:calc(var(--px)*1.2);gap:calc(var(--px)*6)}
+  .demo-open img{width:calc(var(--px)*24);height:calc(var(--px)*24)}
+  .demo-note{font-size:calc(var(--px)*17);line-height:1.42;margin-top:auto;padding-top:calc(var(--px)*26);max-width:calc(var(--px)*800)}
+  .demo-side{width:calc(var(--px)*552);flex:none;padding:calc(var(--px)*30) calc(var(--px)*32)}
+  .demo-side h3{font-size:calc(var(--px)*34);line-height:1.12;margin-top:calc(var(--px)*10)}
+  .demo-side .oc-p{font-size:calc(var(--px)*17.5);line-height:1.42;margin-top:calc(var(--px)*12)}
+  .proof-list{gap:calc(var(--px)*16);margin-top:calc(var(--px)*24)}
+  .proof{gap:calc(var(--px)*14)}
+  .proof img{width:calc(var(--px)*24);height:calc(var(--px)*24)}
+  .proof b{font-size:calc(var(--px)*20)}
+  .proof span{font-size:calc(var(--px)*16);margin-top:calc(var(--px)*2)}
+  .demo-cta p{font-size:calc(var(--px)*17.5);margin-top:calc(var(--px)*24)}
+  .demo-side .btn{margin-top:calc(var(--px)*14);height:calc(var(--px)*72);min-height:0;font-size:calc(var(--px)*18);letter-spacing:calc(var(--px)*1.6)}
+
   /* compare */
   .grid-compare{grid-template-columns:1fr 1fr;gap:calc(var(--px)*24)}
   .cmp{min-height:calc(var(--px)*552);padding:calc(var(--px)*26) calc(var(--px)*30)}
@@ -570,7 +621,7 @@ img{max-width:100%;user-select:none;-webkit-user-drag:none}
   .stat .lbl{font-size:calc(var(--px)*18);margin-top:calc(var(--px)*4)}
 
   /* cta */
-  #s14 .split{gap:calc(var(--px)*36)}
+  #s15 .split{gap:calc(var(--px)*36)}
   .cta-left{flex:1;min-width:0;display:flex;flex-direction:column}
   .cta-lead{font-size:calc(var(--px)*22);line-height:1.45;max-width:calc(var(--px)*840)}
   .contacts{margin-top:calc(var(--px)*24);gap:0}
@@ -587,8 +638,8 @@ img{max-width:100%;user-select:none;-webkit-user-drag:none}
   .btn{min-height:0;height:calc(var(--px)*82);border-radius:calc(var(--px)*6);font-size:calc(var(--px)*16);padding:0 calc(var(--px)*26);letter-spacing:calc(var(--px)*1.5)}
   .btn-primary{font-size:calc(var(--px)*21);padding:0 calc(var(--px)*36);letter-spacing:calc(var(--px)*1.8)}
   .btn-ghost{font-size:calc(var(--px)*17);padding:0 calc(var(--px)*30);letter-spacing:calc(var(--px)*1.2)}
-  #s14 .qr-card{width:calc(var(--px)*520);flex:none}
-  #s14 .qr-card img{height:calc(var(--px)*532)}
+  #s15 .qr-card{width:calc(var(--px)*520);flex:none}
+  #s15 .qr-card img{height:calc(var(--px)*532)}
 
   /* chrome desktop */
   .bottomnav{display:none}
@@ -650,7 +701,7 @@ img{max-width:100%;user-select:none;-webkit-user-drag:none}
   <button type="button" class="bn-btn" id="prevBtn" aria-label="Seção anterior">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
   </button>
-  <span class="bn-count" id="bnCount" aria-live="polite"><b>01</b> / 14</span>
+  <span class="bn-count" id="bnCount" aria-live="polite"><b>01</b> / 15</span>
   <button type="button" class="bn-btn" id="nextBtn" aria-label="Próxima seção">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
   </button>
@@ -1137,10 +1188,80 @@ img{max-width:100%;user-select:none;-webkit-user-drag:none}
   <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">10</span></div>
 </section>
 
-<!-- 11 · COMPARATIVO -->
-<section class="slide" id="s11" data-title="Comparativo">
+<!-- 11 · DEMONSTRAÇÃO & PROVA -->
+<section class="slide dark" id="s11" data-title="Demonstração &amp; prova">
   <div class="wrap">
-    <div class="eyebrow">10 · Comparativo</div>
+    <div class="eyebrow">10 · Demonstração &amp; prova</div>
+    <h1 class="title">Não é maquete: abra um manual real agora</h1>
+    <div class="content">
+      <div class="split">
+        <div class="demo-left">
+          <p class="demo-lead">Cada item abaixo é um manual publicado por nós, no ar e aberto pelo QR Code na máquina. Toque e teste como o seu cliente faria.</p>
+          <div class="demo-list stagger">
+            <a class="kcard k-green demo-item tilt" href="https://kwctech.github.io/manual-60-1004-esteira-resfriamento/" target="_blank" rel="noopener" aria-label="Abrir manual 60.1004 da Engeprak em nova aba">
+              <img class="demo-thumb" src="assets/60-frontal.jpg" alt="">
+              <span class="demo-txt">
+                <span class="demo-co tc-green">ENGEPRAK ENGENHARIA</span>
+                <span class="demo-name">Esteira de Resfriamento de Compensados</span>
+                <span class="demo-meta">60.1004 · 19 falhas mapeadas</span>
+              </span>
+              <span class="demo-open"><img src="assets/icons/arrow-green.png" alt="">ABRIR</span>
+            </a>
+            <a class="kcard k-cyan demo-item tilt" href="https://kwcindustrialtech.github.io/manual-50-1002-esteira-arrastadora/" target="_blank" rel="noopener" aria-label="Abrir manual 50.1002 da Hunter em nova aba">
+              <img class="demo-thumb" src="assets/50-unitisador.jpg" alt="">
+              <span class="demo-txt">
+                <span class="demo-co tc-cyan">HUNTER ENGENHARIA</span>
+                <span class="demo-name">Esteira Arrastadora de Toras</span>
+                <span class="demo-meta">50.1002 · reposição detalhada por conjunto</span>
+              </span>
+              <span class="demo-open"><img src="assets/icons/arrow-green.png" alt="">ABRIR</span>
+            </a>
+            <a class="kcard k-amber demo-item tilt" href="https://kwcindustrialtech.github.io/FC.1001/" target="_blank" rel="noopener" aria-label="Abrir manual FC.1001 da FCOMP em nova aba">
+              <img class="demo-thumb" src="assets/fc-tracao.jpg" alt="">
+              <span class="demo-txt">
+                <span class="demo-co tc-amber">FCOMP</span>
+                <span class="demo-name">Esteira Transportadora de Pacotes</span>
+                <span class="demo-meta">FC.1001 · vista 3D interativa do conjunto</span>
+              </span>
+              <span class="demo-open"><img src="assets/icons/arrow-green.png" alt="">ABRIR</span>
+            </a>
+          </div>
+          <p class="demo-note">Todos abrem no navegador, <b>sem instalar aplicativo</b> — no celular, no tablet ou no computador.</p>
+          <!-- DEPOIMENTO: quando tiver uma citação real autorizada, descomente e preencha:
+          <div class="quote reveal" style="margin-top:20px">
+            <span class="q">&ldquo;</span>
+            <div>
+              <p>Frase do cliente sobre o resultado com o manual digital.</p>
+              <div class="quote-src">NOME · CARGO · EMPRESA</div>
+            </div>
+          </div>
+          -->
+        </div>
+        <div class="kcard k-greenfull demo-side reveal">
+          <div class="oc-k">PROVA DISPONÍVEL AGORA</div>
+          <h3>Entregas reais, abertas para conferir</h3>
+          <p class="oc-p">Os números desta apresentação não são promessa: saíram de manuais que já estão em operação.</p>
+          <div class="proof-list">
+            <div class="proof"><img src="assets/icons/check-green.png" alt=""><div><b>3 manuais reais no ar</b><span>Engeprak 60.1004, Hunter 50.1002 e FCOMP FC.1001.</span></div></div>
+            <div class="proof"><img src="assets/icons/check-green.png" alt=""><div><b>19 falhas mapeadas no 60.1004</b><span>Com causa, verificação e correção para cada sintoma.</span></div></div>
+            <div class="proof"><img src="assets/icons/check-green.png" alt=""><div><b>Reposição detalhada por conjunto</b><span>Tombador, unitizador, cabeceiras e correntes no 50.1002.</span></div></div>
+            <div class="proof"><img src="assets/icons/check-green.png" alt=""><div><b>Vista 3D interativa no FC.1001</b><span>O conjunto da esteira girando na tela do celular.</span></div></div>
+          </div>
+          <div class="demo-cta">
+            <p>O próximo manual publicado pode ser do seu equipamento.</p>
+            <a class="btn btn-primary" href="https://wa.me/5547997485816?text=Ol%C3%A1%2C%20vi%20os%20manuais%20no%20site%20e%20quero%20um%20manual%20assim%20para%20o%20meu%20equipamento." target="_blank" rel="noopener">Quero um manual assim</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">11</span></div>
+</section>
+
+<!-- 12 · COMPARATIVO -->
+<section class="slide" id="s12" data-title="Comparativo">
+  <div class="wrap">
+    <div class="eyebrow">11 · Comparativo</div>
     <h1 class="title">Do PDF esquecido ao manual que trabalha por você</h1>
     <div class="content">
       <div class="grid-compare stagger">
@@ -1168,13 +1289,13 @@ img{max-width:100%;user-select:none;-webkit-user-drag:none}
       </div>
     </div>
   </div>
-  <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">11</span></div>
+  <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">12</span></div>
 </section>
 
-<!-- 12 · COMO FUNCIONA -->
-<section class="slide" id="s12" data-title="Como funciona">
+<!-- 13 · COMO FUNCIONA -->
+<section class="slide" id="s13" data-title="Como funciona">
   <div class="wrap">
-    <div class="eyebrow">11 · Como funciona</div>
+    <div class="eyebrow">12 · Como funciona</div>
     <h1 class="title">Do levantamento ao QR Code no equipamento</h1>
     <div class="content">
       <div class="grid-proc stagger">
@@ -1215,13 +1336,13 @@ img{max-width:100%;user-select:none;-webkit-user-drag:none}
       </div>
     </div>
   </div>
-  <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">12</span></div>
+  <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">13</span></div>
 </section>
 
-<!-- 13 · PARA QUEM É -->
-<section class="slide" id="s13" data-title="Para quem é">
+<!-- 14 · PARA QUEM É -->
+<section class="slide" id="s14" data-title="Para quem é">
   <div class="wrap">
-    <div class="eyebrow">12 · Para quem é</div>
+    <div class="eyebrow">13 · Para quem é</div>
     <h1 class="title">Feito para quem fabrica, mantém e opera</h1>
     <div class="content">
       <div class="grid-aud stagger">
@@ -1254,13 +1375,13 @@ img{max-width:100%;user-select:none;-webkit-user-drag:none}
       </div>
     </div>
   </div>
-  <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">13</span></div>
+  <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">14</span></div>
 </section>
 
-<!-- 14 · CTA -->
-<section class="slide dark" id="s14" data-title="Vamos começar?">
+<!-- 15 · CTA -->
+<section class="slide dark" id="s15" data-title="Vamos começar?">
   <div class="wrap">
-    <div class="eyebrow">13 · Vamos começar?</div>
+    <div class="eyebrow">14 · Vamos começar?</div>
     <h1 class="title">Seu equipamento merece um manual assim</h1>
     <div class="content">
       <div class="split">
@@ -1303,7 +1424,7 @@ img{max-width:100%;user-select:none;-webkit-user-drag:none}
       </div>
     </div>
   </div>
-  <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">14</span></div>
+  <div class="footer"><span>KWC Industrial TECH · Manuais Técnicos Digitais</span><span class="num">15</span></div>
 </section>
 
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Sumário" aria-hidden="true">
